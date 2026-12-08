@@ -19,8 +19,8 @@ Capturas do [site publicado](https://douglasabnovato.github.io/studio-d/) em 07/
 | Tela | Captura |
 |---|---|
 | **Vitrine**, computador (1366 px), tema escuro | A imagem do topo deste README. |
-| **Roteiro aberto**, celular (412 px), tema claro | <img src="docs/imagens/roteiro-412-claro.jpg" width="260" alt="Roteiro aberto no celular, tema claro: série, título, situação Rascunho, 15 min com cerca de 6 min de fala, objetivo, público, o botão Gravar e o título Roteiro em 10 blocos"> |
-| **Modo gravação**, computador (1366 px), tema escuro | <img src="docs/imagens/gravacao-1366-escuro.jpg" width="480" alt="Modo gravação no computador, tema escuro: a faixa com a cena 1 de 10, o texto do bloco Gancho em letra grande e os controles Rolar, ritmo, tamanho da letra, Zerar tempo e Sair"> |
+| **Roteiro aberto**, celular (412 px), tema claro | <img src="docs/imagens/roteiro-412-claro.jpg" width="320" alt="Roteiro aberto no celular, tema claro: título, situação Rascunho, tempo de fala, objetivo, público e o botão Gravar"> |
+| **Modo gravação**, computador (1366 px), tema escuro | <img src="docs/imagens/gravacao-1366-escuro.jpg" alt="Modo gravação rolando no computador, tema escuro: cena 1 de 10, 0:08 de 15:00 com a barra do bloco, o texto em letra grande e o botão Pausar"> |
 
 ## Para quem é
 
