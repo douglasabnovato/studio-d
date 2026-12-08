@@ -25,3 +25,36 @@ describe.each(arquivos.map((a) => [a.slice(raiz.length + 1).replace(/\\/g, '/'),
     expect(quebrados).toEqual([]);
   });
 });
+
+// As telas do README (#71): imagens do site publicado em docs/imagens, cada uma com alt e até 200 KB.
+describe('imagens do README', () => {
+  const readme = readFileSync(join(raiz, 'README.md'), 'utf-8').replace(/```[\s\S]*?```/g, '');
+  const imagens = [
+    ...[...readme.matchAll(/!\[([^\]]*)\]\(([^)\s]+)\)/g)].map((m) => ({ alt: m[1], src: m[2] })),
+    ...[...readme.matchAll(/<img\b[^>]*>/g)].map((m) => ({
+      alt: /\balt="([^"]*)"/.exec(m[0])?.[1] ?? '',
+      src: /\bsrc="([^"]*)"/.exec(m[0])?.[1] ?? '',
+    })),
+  ];
+
+  it('mostram a vitrine, o roteiro e o modo gravação, todas em docs/imagens', () => {
+    expect(imagens.map((i) => i.src).sort()).toEqual([
+      'docs/imagens/gravacao-1366-escuro.jpg',
+      'docs/imagens/roteiro-412-claro.jpg',
+      'docs/imagens/vitrine-1366-escuro.jpg',
+    ]);
+  });
+
+  it.each(imagens.map((i) => [i.src, i]))('%s existe, tem alt e até 200 KB', (_src, { src, alt }) => {
+    const caminho = resolve(raiz, src);
+    expect(existsSync(caminho)).toBe(true);
+    expect(statSync(caminho).size).toBeLessThanOrEqual(200 * 1024);
+    expect(alt.trim().length).toBeGreaterThan(20);
+  });
+
+  it('dizem a data e o build da captura', () => {
+    const secao = readme.slice(readme.indexOf('## Telas'), readme.indexOf('## Para quem é'));
+    // A data e o build juntos: a seção cita outras datas (a da main), que não contam.
+    expect(secao).toMatch(/^Capturas d.* em \d{2}\/\d{2}\/\d{4}, build `index-[\w-]+\.js`/m);
+  });
+});
