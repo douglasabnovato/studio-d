@@ -108,7 +108,7 @@ docs/                  produto, arquitetura, ADRs, processo e critérios
 
 ## Estado e próximos passos
 
-**Critérios do MVP:** 10 de 12, finalizado (conferido em 07/12/2026). Os 2 que faltam (5 e 10) dependem de configuração do autor. Os alertas do Dependabot estão ligados e mostram 0 abertos em 07/12/2026. LCP móvel no site publicado, medido pelo job `lcp` do CI no [run 44525941989](https://github.com/douglasabnovato/studio-d/actions/runs/44525941989) (19/11/2026, build `index-CP68MOOH.js`): mediana 1,53 s.
+**Critérios do MVP:** 10 de 12, finalizado (conferido em 09/12/2026). Os 2 que faltam (5 e 10) dependem de configuração do autor. Os alertas do Dependabot estão ligados e mostram 0 abertos em 09/12/2026. LCP móvel no site publicado, medido pelo job `lcp` do CI no [run 44525941989](https://github.com/douglasabnovato/studio-d/actions/runs/44525941989) (19/11/2026, build `index-CP68MOOH.js`): mediana 1,53 s.
 
 **O site está com a `main` de 25/11/2026** (PR [#100](https://github.com/douglasabnovato/studio-d/pull/100), `725f81e`). O passo `publicar` do [run 45665344935](https://github.com/douglasabnovato/studio-d/actions/runs/45665344935) tinha falhado por um erro passageiro do GitHub Pages; o autor o rodou de novo em 07/12/2026, e `publicar` e `lcp` passaram. Desde então o site pede `index-CoixSws4.js`, e o monitor `Site no ar` voltou a passar ([run 47960777635](https://github.com/douglasabnovato/studio-d/actions/runs/47960777635)). Detalhes em [`docs/MVP.md`](docs/MVP.md).
 
@@ -123,7 +123,8 @@ docs/                  produto, arquitetura, ADRs, processo e critérios
 **O que queremos fazer**
 - Com o autor: proteger a `main` ([#3](https://github.com/douglasabnovato/studio-d/issues/3)), medição de uso ([#4](https://github.com/douglasabnovato/studio-d/issues/4)), revisar os rascunhos ([#10](https://github.com/douglasabnovato/studio-d/issues/10) e [#54](https://github.com/douglasabnovato/studio-d/issues/54)).
 - Com o autor: o tema do sistema ([#57](https://github.com/douglasabnovato/studio-d/issues/57)) já está na `main` desde 19/11/2026 e espera só o registro da aprovação na issue.
-- No código (`proximo-passo`): conferir toda semana as fontes dos roteiros ([#58](https://github.com/douglasabnovato/studio-d/issues/58)), o estado no MVP.md e no README ([#70](https://github.com/douglasabnovato/studio-d/issues/70)) e as telas do site publicado no README ([#71](https://github.com/douglasabnovato/studio-d/issues/71)).
+- No código (`proximo-passo`): conferir toda semana as fontes dos roteiros ([#58](https://github.com/douglasabnovato/studio-d/issues/58)).
+- Já na sprint de 10/12/2026, fecham quando chegarem à `main`: o estado no MVP.md e no README ([#70](https://github.com/douglasabnovato/studio-d/issues/70), PR [#104](https://github.com/douglasabnovato/studio-d/pull/104)) e as telas do site publicado no README ([#71](https://github.com/douglasabnovato/studio-d/issues/71), PR [#105](https://github.com/douglasabnovato/studio-d/pull/105)).
 
 **Onde está a documentação:** o índice em [`docs/README.md`](docs/README.md), o estado em [`docs/MVP.md`](docs/MVP.md), o plano em [`docs/PLANO-DE-ACAO.md`](docs/PLANO-DE-ACAO.md) e a publicação em [`docs/DEPLOY.md`](docs/DEPLOY.md).
 
