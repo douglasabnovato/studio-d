@@ -179,6 +179,11 @@ a {
   color: var(--texto);
   font: inherit;
 }
+/* Sem isto, vale o cinza do navegador: 3,78:1 no tema escuro (#82). O opacity é do Firefox, que clareia o texto de exemplo. */
+.busca::placeholder {
+  color: var(--texto-suave);
+  opacity: 1;
+}
 
 /* Destaque */
 .destaque {

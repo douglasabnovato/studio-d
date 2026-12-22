@@ -128,6 +128,25 @@ test('o texto do roteiro só é baixado ao abrir o roteiro (#56)', async ({ page
   expect(pedidos.filter(doRoteiro).length).toBeGreaterThan(0);
 });
 
+/** O axe não mede o texto de exemplo: o contraste sai das cores que o navegador calculou (#82). */
+test('texto de exemplo da busca com 4,5:1 (#82)', async ({ page }, info) => {
+  await abrir(page, './', info.project.name);
+  const busca = page.getByRole('searchbox', { name: 'Buscar roteiros' });
+  await expect(busca).toHaveAttribute('placeholder', 'Buscar');
+  const { razao, opacidade } = await busca.evaluate((campo) => {
+    const rgb = (cor: string) => cor.match(/[\d.]+/g)!.map(Number);
+    const luminancia = (cor: string) => {
+      const [r, g, b] = rgb(cor).map((c) => (c / 255 <= 0.03928 ? c / 255 / 12.92 : ((c / 255 + 0.055) / 1.055) ** 2.4));
+      return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+    };
+    const exemplo = getComputedStyle(campo, '::placeholder');
+    const [clara, escura] = [luminancia(exemplo.color), luminancia(getComputedStyle(campo).backgroundColor)].sort((a, b) => b - a);
+    return { razao: (clara + 0.05) / (escura + 0.05), opacidade: exemplo.opacity };
+  });
+  expect(opacidade).toBe('1');
+  expect(razao).toBeGreaterThanOrEqual(4.5);
+});
+
 test('cabeçalho e destaque inteiros em 360 px (#79)', async ({ page }, info) => {
   test.skip(info.project.name !== 'celular', 'mede a largura de 360 px');
   await page.setViewportSize({ width: 360, height: 800 });
