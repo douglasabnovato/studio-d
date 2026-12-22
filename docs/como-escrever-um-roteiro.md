@@ -17,7 +17,7 @@ Fluxo de um roteiro, do estudo ao merge na sprint:
 
 1. **Estudar:** clone novo do repositório de origem; README, `docs/MVP.md`, plano, testes, PRs mesclados e issues abertas. Conferir o link publicado com `curl` e procurar no HTML uma marca que só o projeto tem (o `<title>` não basta: clones do mesmo curso repetem o título).
 2. **Escolher a história:** um antes e depois real, achado no histórico (commit ou PR), e uma issue aberta para a "Melhoria".
-3. **Escrever** no modelo, com as fontes conferidas (`curl` em cada link).
+3. **Escrever** no modelo, com as fontes conferidas (`npm run fontes:conferir`).
 4. **Validar:** `npx vitest run` e `npm run build`.
 5. **Revisão de fatos** independente, e corrigir tudo o que ela achar.
 6. **PR para a sprint**, com CI verde, e comentário de evidência nas duas issues.
@@ -34,6 +34,21 @@ Fluxo de um roteiro, do estudo ao merge na sprint:
 - **Estado honesto.** Se o `MVP.md` do repositório diverge da régua, o roteiro diz isso e a divergência vira comentário na issue de origem.
 - **Fonte na principal.** Prefira links para a branch principal. Se o conteúdo só existe numa sprint, diga isso no PR.
 - **Segredo no histórico.** Código antigo com senha ou URI aparece só no trecho necessário, e a linha do segredo vai **borrada na edição**. Nunca copie a credencial no roteiro, no PR ou na revisão. Não use como fonte, nem abra na gravação, a página de um commit cujo diff mostra o segredo: mostre um recorte preparado, sem a linha.
+
+## Quando uma fonte quebra
+
+O `npm run fontes:conferir` abre cada URL das `fontes` e diz quais roteiros a citam.
+
+- **Quebrada** (404, 410 ou erro de rede): o comando termina com erro. Siga os passos abaixo.
+- **Aviso** (403, 429, 5xx e outros): o site recusou a conferência ou falhou na hora. Abra o link no navegador. Se abrir, não mude nada.
+
+1. Abra a URL no navegador. Num erro de rede, espere e rode de novo antes de mexer no roteiro.
+2. Procure o endereço novo da **mesma** página: no próprio site ou, se for um arquivo do GitHub, na branch principal.
+3. Se a página mudou de lugar, confira se ela ainda diz o que o roteiro afirma e troque só a `url`.
+4. Se a página sumiu, não troque por outra fonte sozinho: abra uma issue com o roteiro, a URL e a frase que ela sustenta. O autor escolhe outra fonte ou tira a frase.
+5. Rode `npm run fontes:conferir` e `npm test` antes do PR.
+
+O comando só diz se a página abre. Se ela ainda sustenta a frase, só lendo.
 
 ## Como falar
 

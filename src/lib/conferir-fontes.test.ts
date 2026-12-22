@@ -1,0 +1,84 @@
+import { describe, expect, it } from 'vitest';
+import { classificar, fontesDosRoteiros, precisaDeGet, relatorio } from './conferir-fontes';
+
+// A conferência semanal das fontes (#58). Nenhum teste daqui usa a rede.
+const roteiro = (...urls: string[]) =>
+  `---\ntitulo: "Um roteiro"\nfontes:\n${urls.map((u) => `  - titulo: "Fonte"\n    url: ${u}\n`).join('')}---\n\n## Gancho · 0:00–0:30\n`;
+
+describe('fontesDosRoteiros', () => {
+  it('junta a mesma URL citada em dois roteiros e ignora o trecho depois de #', () => {
+    const fontes = fontesDosRoteiros({
+      'serie-a/um.md': roteiro('https://exemplo.test/a#parte', 'https://exemplo.test/b'),
+      'serie-b\\dois.md': roteiro('https://exemplo.test/a'),
+    });
+    expect(fontes).toEqual([
+      { url: 'https://exemplo.test/a', roteiros: ['um', 'dois'] },
+      { url: 'https://exemplo.test/b', roteiros: ['um'] },
+    ]);
+  });
+
+  it('não repete o roteiro que cita a mesma página duas vezes', () => {
+    const [fonte] = fontesDosRoteiros({ 'um.md': roteiro('https://exemplo.test/a#1', 'https://exemplo.test/a#2') });
+    expect(fonte.roteiros).toEqual(['um']);
+  });
+
+  it('lê arquivo com fim de linha do Windows e pula o modelo', () => {
+    const fontes = fontesDosRoteiros({
+      '_modelo.md': roteiro('https://exemplo.test/modelo'),
+      'um.md': roteiro('https://exemplo.test/a').replace(/\n/g, '\r\n'),
+    });
+    expect(fontes.map((f) => f.url)).toEqual(['https://exemplo.test/a']);
+  });
+
+  it('acusa o roteiro sem fonte, em vez de passar sem conferir nada', () => {
+    expect(() => fontesDosRoteiros({ 'serie/vazio.md': '---\ntitulo: "x"\n---\n' })).toThrow('serie/vazio.md: nenhuma fonte lida');
+    expect(() => fontesDosRoteiros({ 'sem-cabecalho.md': '# oi' })).toThrow('nenhuma fonte lida');
+  });
+});
+
+describe('classificar', () => {
+  it.each([
+    [200, 'ok'],
+    [204, 'ok'],
+    [404, 'quebrada'],
+    [410, 'quebrada'],
+    [401, 'aviso'],
+    [403, 'aviso'],
+    [429, 'aviso'],
+    [500, 'aviso'],
+    [503, 'aviso'],
+  ] as const)('HTTP %i é %s', (status, situacao) => {
+    expect(classificar({ status })).toBe(situacao);
+  });
+
+  it('erro de rede é fonte quebrada', () => {
+    expect(classificar({ erro: 'getaddrinfo ENOTFOUND' })).toBe('quebrada');
+  });
+});
+
+describe('precisaDeGet', () => {
+  it('confirma com GET todo HEAD que falhou', () => {
+    expect(precisaDeGet({ status: 200 })).toBe(false);
+    expect(precisaDeGet({ status: 404 })).toBe(true);
+    expect(precisaDeGet({ status: 405 })).toBe(true);
+    expect(precisaDeGet({ erro: 'tempo esgotado' })).toBe(true);
+  });
+});
+
+describe('relatorio', () => {
+  it('separa as que abrem, os avisos e as quebradas, com o motivo e os roteiros', () => {
+    const fonte = (url: string, ...roteiros: string[]) => ({ url, roteiros });
+    expect(
+      relatorio([
+        { fonte: fonte('https://a.test', 'um'), resposta: { status: 200 } },
+        { fonte: fonte('https://b.test', 'um'), resposta: { status: 403 } },
+        { fonte: fonte('https://c.test', 'um', 'dois'), resposta: { status: 404 } },
+        { fonte: fonte('https://d.test', 'dois'), resposta: { erro: 'tempo esgotado' } },
+      ]),
+    ).toEqual({
+      ok: 1,
+      avisos: ['HTTP 403 · https://b.test (um)'],
+      quebradas: ['HTTP 404 · https://c.test (um, dois)', 'tempo esgotado · https://d.test (dois)'],
+    });
+  });
+});
