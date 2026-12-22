@@ -133,7 +133,7 @@ test('texto de exemplo da busca com 4,5:1 (#82)', async ({ page }, info) => {
   await abrir(page, './', info.project.name);
   const busca = page.getByRole('searchbox', { name: 'Buscar roteiros' });
   await expect(busca).toHaveAttribute('placeholder', 'Buscar');
-  const { razao, opacidade } = await busca.evaluate((campo) => {
+  const { razao, opacidadeDaRegra } = await busca.evaluate((campo) => {
     const rgb = (cor: string) => cor.match(/[\d.]+/g)!.map(Number);
     const luminancia = (cor: string) => {
       const [r, g, b] = rgb(cor).map((c) => (c / 255 <= 0.03928 ? c / 255 / 12.92 : ((c / 255 + 0.055) / 1.055) ** 2.4));
@@ -141,9 +141,12 @@ test('texto de exemplo da busca com 4,5:1 (#82)', async ({ page }, info) => {
     };
     const exemplo = getComputedStyle(campo, '::placeholder');
     const [clara, escura] = [luminancia(exemplo.color), luminancia(getComputedStyle(campo).backgroundColor)].sort((a, b) => b - a);
-    return { razao: (clara + 0.05) / (escura + 0.05), opacidade: exemplo.opacity };
+    /* Só o Firefox clareia o texto de exemplo, e aqui roda o Chromium: por isso o opacity é lido na folha de estilo. */
+    const regras = [...document.styleSheets].flatMap((folha) => [...folha.cssRules]);
+    const regra = regras.find((r): r is CSSStyleRule => r instanceof CSSStyleRule && r.selectorText === '.busca::placeholder');
+    return { razao: (clara + 0.05) / (escura + 0.05), opacidadeDaRegra: regra?.style.opacity };
   });
-  expect(opacidade).toBe('1');
+  expect(opacidadeDaRegra).toBe('1');
   expect(razao).toBeGreaterThanOrEqual(4.5);
 });
 
