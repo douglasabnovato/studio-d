@@ -47,6 +47,22 @@ export function precisaDeGet(resposta: Resposta): boolean {
   return 'erro' in resposta || resposta.status >= 400;
 }
 
+/** Pede a URL: `HEAD`, `GET` se o `HEAD` falhar e, se a rede cair, espera e tenta o `GET` mais uma vez. */
+export async function conferirUrl(
+  url: string,
+  pedir: (url: string, metodo: 'HEAD' | 'GET') => Promise<Resposta>,
+  esperar: () => Promise<void>,
+): Promise<Resposta> {
+  let resposta = await pedir(url, 'HEAD');
+  if (precisaDeGet(resposta)) resposta = await pedir(url, 'GET');
+  // Uma queda de rede passageira não pode acusar a fonte.
+  if ('erro' in resposta) {
+    await esperar();
+    resposta = await pedir(url, 'GET');
+  }
+  return resposta;
+}
+
 export function classificar(resposta: Resposta): Situacao {
   if ('erro' in resposta) return 'quebrada';
   if (resposta.status === 404 || resposta.status === 410) return 'quebrada';

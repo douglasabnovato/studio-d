@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { classificar, fontesDosRoteiros, precisaDeGet, relatorio } from './conferir-fontes';
+import { classificar, conferirUrl, fontesDosRoteiros, precisaDeGet, relatorio, type Resposta } from './conferir-fontes';
 
 // A conferência semanal das fontes (#58). Nenhum teste daqui usa a rede.
 const roteiro = (...urls: string[]) =>
@@ -80,5 +80,41 @@ describe('relatorio', () => {
       avisos: ['HTTP 403 · https://b.test (um)'],
       quebradas: ['HTTP 404 · https://c.test (um, dois)', 'tempo esgotado · https://d.test (dois)'],
     });
+  });
+});
+
+describe('conferirUrl', () => {
+  const queda = { erro: 'fetch failed' };
+  /** Devolve as respostas na ordem e anota cada pedido e cada espera. */
+  const conferir = async (...respostas: Resposta[]) => {
+    const passos: string[] = [];
+    const final = await conferirUrl(
+      'https://exemplo.test/a',
+      async (_url, metodo) => {
+        passos.push(metodo);
+        return respostas.shift()!;
+      },
+      async () => {
+        passos.push('espera');
+      },
+    );
+    return { final, passos };
+  };
+
+  it('para no HEAD quando a página abre', async () => {
+    expect(await conferir({ status: 200 })).toEqual({ final: { status: 200 }, passos: ['HEAD'] });
+  });
+
+  it('confirma com GET o HEAD recusado, sem esperar', async () => {
+    expect(await conferir({ status: 405 }, { status: 200 })).toEqual({ final: { status: 200 }, passos: ['HEAD', 'GET'] });
+    expect(await conferir({ status: 404 }, { status: 404 })).toEqual({ final: { status: 404 }, passos: ['HEAD', 'GET'] });
+  });
+
+  it('depois de uma queda de rede, espera e tenta mais uma vez', async () => {
+    expect(await conferir(queda, queda, { status: 200 })).toEqual({ final: { status: 200 }, passos: ['HEAD', 'GET', 'espera', 'GET'] });
+  });
+
+  it('acusa a fonte se a rede cair de novo, sem tentar para sempre', async () => {
+    expect(await conferir(queda, queda, queda)).toEqual({ final: queda, passos: ['HEAD', 'GET', 'espera', 'GET'] });
   });
 });
