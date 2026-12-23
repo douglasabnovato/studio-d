@@ -72,7 +72,7 @@ Não há episódio planejado sem roteiro: em [`roteiros/series.yml`](roteiros/se
 
 ## Rodar no seu computador
 
-Requer Node 22.18 ou mais novo (o `site:conferir` roda TypeScript direto no Node, e o `@axe-core/playwright` pede 22.12+).
+Requer Node 22.18 ou mais novo (o `site:conferir` e o `fontes:conferir` rodam TypeScript direto no Node, e o `@axe-core/playwright` pede 22.12+).
 
 ```bash
 npm ci
@@ -83,6 +83,7 @@ npm run preview    # serve o build em http://localhost:4173/studio-d/
 npx playwright install chromium
 npm run test:e2e   # Playwright com axe: temas claro e escuro, desktop e celular
 npm run site:conferir  # confere que o site publicado é o Studio D (#43)
+npm run fontes:conferir  # confere se as fontes dos roteiros ainda abrem (#58)
 ```
 
 ## Escrever um roteiro
@@ -123,7 +124,7 @@ docs/                  produto, arquitetura, ADRs, processo e critérios
 **O que queremos fazer**
 - Com o autor: proteger a `main` ([#3](https://github.com/douglasabnovato/studio-d/issues/3)), medição de uso ([#4](https://github.com/douglasabnovato/studio-d/issues/4)), revisar os rascunhos ([#10](https://github.com/douglasabnovato/studio-d/issues/10) e [#54](https://github.com/douglasabnovato/studio-d/issues/54)).
 - Com o autor: o tema do sistema ([#57](https://github.com/douglasabnovato/studio-d/issues/57)) já está na `main` desde 19/11/2026 e espera só o registro da aprovação na issue.
-- No código (`proximo-passo`): conferir toda semana as fontes dos roteiros ([#58](https://github.com/douglasabnovato/studio-d/issues/58)).
+- Com o autor: ligar o job semanal da conferência das fontes ([#58](https://github.com/douglasabnovato/studio-d/issues/58)). O `npm run fontes:conferir` já roda à mão.
 - Já na sprint de 10/12/2026, fecham quando chegarem à `main`: o estado no MVP.md e no README ([#70](https://github.com/douglasabnovato/studio-d/issues/70), PR [#104](https://github.com/douglasabnovato/studio-d/pull/104)) e as telas do site publicado no README ([#71](https://github.com/douglasabnovato/studio-d/issues/71), PR [#105](https://github.com/douglasabnovato/studio-d/pull/105)).
 
 **Onde está a documentação:** o índice em [`docs/README.md`](docs/README.md), o estado em [`docs/MVP.md`](docs/MVP.md), o plano em [`docs/PLANO-DE-ACAO.md`](docs/PLANO-DE-ACAO.md) e a publicação em [`docs/DEPLOY.md`](docs/DEPLOY.md).
