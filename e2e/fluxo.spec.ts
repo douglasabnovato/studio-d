@@ -143,8 +143,10 @@ test('texto de exemplo da busca com 4,5:1 (#82)', async ({ page }, info) => {
     const [clara, escura] = [luminancia(exemplo.color), luminancia(getComputedStyle(campo).backgroundColor)].sort((a, b) => b - a);
     /* Só o Firefox clareia o texto de exemplo, e aqui roda o Chromium: por isso o opacity é lido na folha de estilo. */
     const regras = [...document.styleSheets].flatMap((folha) => [...folha.cssRules]);
-    /* Toda regra que pega o campo conta, sozinha ou num grupo de seletores: uma segunda, mais abaixo, venceria a primeira. */
-    const doCampo = (seletor: string) => seletor.endsWith('::placeholder') && campo.matches(seletor.replace('::placeholder', '') || '*');
+    /* Toda regra que pega o campo conta, sozinha ou num grupo de seletores: uma segunda, mais abaixo, venceria a primeira.
+       Os estados (foco, mouse em cima) saem do seletor, porque a regra só vale neles e o campo está em repouso. */
+    const semEstado = (seletor: string) => seletor.replace(/::placeholder$|:(focus-visible|focus-within|focus|hover|active)(?![\w-])/g, '');
+    const doCampo = (seletor: string) => seletor.endsWith('::placeholder') && campo.matches(semEstado(seletor) || '*');
     const opacidades = regras
       .filter((r): r is CSSStyleRule => r instanceof CSSStyleRule && r.selectorText.split(/,\s*/).some(doCampo))
       .map((r) => r.style.opacity)
