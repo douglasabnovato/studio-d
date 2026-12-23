@@ -47,6 +47,20 @@ export function precisaDeGet(resposta: Resposta): boolean {
   return 'erro' in resposta || resposta.status >= 400;
 }
 
+/** Cria o pedido com limite de tempo: site que não responde vira erro de rede, em vez de prender a conferência. */
+export function criarPedir(cabecalhos: Record<string, string>, limiteMs: number) {
+  return async (url: string, method: 'HEAD' | 'GET'): Promise<Resposta> => {
+    try {
+      const resposta = await fetch(url, { method, headers: cabecalhos, redirect: 'follow', signal: AbortSignal.timeout(limiteMs) });
+      await resposta.body?.cancel();
+      return { status: resposta.status };
+    } catch (erro) {
+      const causa = erro instanceof Error && erro.cause instanceof Error ? erro.cause : erro;
+      return { erro: causa instanceof Error ? causa.message : String(causa) };
+    }
+  };
+}
+
 /** Pede a URL: `HEAD`, `GET` se o `HEAD` falhar e, se a rede cair, espera e tenta o `GET` mais uma vez. */
 export async function conferirUrl(
   url: string,

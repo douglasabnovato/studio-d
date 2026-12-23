@@ -1,5 +1,5 @@
-import { describe, expect, it } from 'vitest';
-import { classificar, conferirUrl, fontesDosRoteiros, precisaDeGet, relatorio, type Resposta } from './conferir-fontes';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { classificar, conferirUrl, criarPedir, fontesDosRoteiros, precisaDeGet, relatorio, type Resposta } from './conferir-fontes';
 
 // A conferência semanal das fontes (#58). Nenhum teste daqui usa a rede.
 const roteiro = (...urls: string[]) =>
@@ -80,6 +80,30 @@ describe('relatorio', () => {
       avisos: ['HTTP 403 · https://b.test (um)'],
       quebradas: ['HTTP 404 · https://c.test (um, dois)', 'tempo esgotado · https://d.test (dois)'],
     });
+  });
+});
+
+describe('criarPedir', () => {
+  afterEach(() => vi.unstubAllGlobals());
+
+  it('desiste do site que nunca responde e devolve erro de rede', async () => {
+    vi.stubGlobal('fetch', (_url: string, { signal }: RequestInit) =>
+      new Promise((_, recusar) => signal?.addEventListener('abort', () => recusar(signal.reason))));
+    const resposta = await criarPedir({}, 20)('https://exemplo.test/lento', 'GET');
+    expect(resposta).toHaveProperty('erro');
+    expect(classificar(resposta)).toBe('quebrada');
+  }, 2_000);
+
+  it('manda o método e os cabeçalhos e devolve só o status', async () => {
+    const buscar = vi.fn().mockResolvedValue({ status: 403, body: null });
+    vi.stubGlobal('fetch', buscar);
+    expect(await criarPedir({ accept: 'text/html' }, 1_000)('https://exemplo.test/a', 'HEAD')).toEqual({ status: 403 });
+    expect(buscar).toHaveBeenCalledWith('https://exemplo.test/a', expect.objectContaining({ method: 'HEAD', headers: { accept: 'text/html' }, redirect: 'follow' }));
+  });
+
+  it('mostra a causa da falha, e não só "fetch failed"', async () => {
+    vi.stubGlobal('fetch', vi.fn().mockRejectedValue(new TypeError('fetch failed', { cause: new Error('getaddrinfo ENOTFOUND') })));
+    expect(await criarPedir({}, 1_000)('https://exemplo.test/a', 'GET')).toEqual({ erro: 'getaddrinfo ENOTFOUND' });
   });
 });
 

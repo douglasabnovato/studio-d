@@ -133,7 +133,7 @@ test('texto de exemplo da busca com 4,5:1 (#82)', async ({ page }, info) => {
   await abrir(page, './', info.project.name);
   const busca = page.getByRole('searchbox', { name: 'Buscar roteiros' });
   await expect(busca).toHaveAttribute('placeholder', 'Buscar');
-  const { razao, opacidadeDaRegra } = await busca.evaluate((campo) => {
+  const { razao, opacidades } = await busca.evaluate((campo) => {
     const rgb = (cor: string) => cor.match(/[\d.]+/g)!.map(Number);
     const luminancia = (cor: string) => {
       const [r, g, b] = rgb(cor).map((c) => (c / 255 <= 0.03928 ? c / 255 / 12.92 : ((c / 255 + 0.055) / 1.055) ** 2.4));
@@ -143,10 +143,16 @@ test('texto de exemplo da busca com 4,5:1 (#82)', async ({ page }, info) => {
     const [clara, escura] = [luminancia(exemplo.color), luminancia(getComputedStyle(campo).backgroundColor)].sort((a, b) => b - a);
     /* Só o Firefox clareia o texto de exemplo, e aqui roda o Chromium: por isso o opacity é lido na folha de estilo. */
     const regras = [...document.styleSheets].flatMap((folha) => [...folha.cssRules]);
-    const regra = regras.find((r): r is CSSStyleRule => r instanceof CSSStyleRule && r.selectorText === '.busca::placeholder');
-    return { razao: (clara + 0.05) / (escura + 0.05), opacidadeDaRegra: regra?.style.opacity };
+    /* Toda regra que pega o campo conta, sozinha ou num grupo de seletores: uma segunda, mais abaixo, venceria a primeira. */
+    const doCampo = (seletor: string) => seletor.endsWith('::placeholder') && campo.matches(seletor.replace('::placeholder', '') || '*');
+    const opacidades = regras
+      .filter((r): r is CSSStyleRule => r instanceof CSSStyleRule && r.selectorText.split(/,\s*/).some(doCampo))
+      .map((r) => r.style.opacity)
+      .filter(Boolean);
+    return { razao: (clara + 0.05) / (escura + 0.05), opacidades };
   });
-  expect(opacidadeDaRegra).toBe('1');
+  expect(opacidades, 'opacity das regras do texto de exemplo').not.toEqual([]);
+  expect([...new Set(opacidades)]).toEqual(['1']);
   expect(razao).toBeGreaterThanOrEqual(4.5);
 });
 
