@@ -4,7 +4,7 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { conferirUrl, fontesDosRoteiros, relatorio, type FonteCitada, type Resposta } from '../src/lib/conferir-fontes.ts';
+import { conferirUrl, criarPedir, fontesDosRoteiros, relatorio, type FonteCitada, type Resposta } from '../src/lib/conferir-fontes.ts';
 
 const LIMITE_MS = 20_000;
 const ESPERA_MS = 5_000;
@@ -19,17 +19,7 @@ const arquivos = Object.fromEntries(
     .map((nome) => [nome, readFileSync(join(raiz, nome), 'utf-8')]),
 );
 
-async function pedir(url: string, method: 'HEAD' | 'GET'): Promise<Resposta> {
-  try {
-    const resposta = await fetch(url, { method, headers: CABECALHOS, redirect: 'follow', signal: AbortSignal.timeout(LIMITE_MS) });
-    await resposta.body?.cancel();
-    return { status: resposta.status };
-  } catch (erro) {
-    const causa = erro instanceof Error && erro.cause instanceof Error ? erro.cause : erro;
-    return { erro: causa instanceof Error ? causa.message : String(causa) };
-  }
-}
-
+const pedir = criarPedir(CABECALHOS, LIMITE_MS);
 const esperar = () => new Promise<void>((r) => setTimeout(r, ESPERA_MS));
 
 const fontes = fontesDosRoteiros(arquivos);
