@@ -4,7 +4,7 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { fontesDosRoteiros, precisaDeGet, relatorio, type FonteCitada, type Resposta } from '../src/lib/conferir-fontes.ts';
+import { conferirUrl, fontesDosRoteiros, relatorio, type FonteCitada, type Resposta } from '../src/lib/conferir-fontes.ts';
 
 const LIMITE_MS = 20_000;
 const ESPERA_MS = 5_000;
@@ -30,16 +30,7 @@ async function pedir(url: string, method: 'HEAD' | 'GET'): Promise<Resposta> {
   }
 }
 
-async function conferir(url: string): Promise<Resposta> {
-  let resposta = await pedir(url, 'HEAD');
-  if (precisaDeGet(resposta)) resposta = await pedir(url, 'GET');
-  // Uma queda de rede passageira não pode acusar a fonte: tenta mais uma vez.
-  if ('erro' in resposta) {
-    await new Promise((r) => setTimeout(r, ESPERA_MS));
-    resposta = await pedir(url, 'GET');
-  }
-  return resposta;
-}
+const esperar = () => new Promise<void>((r) => setTimeout(r, ESPERA_MS));
 
 const fontes = fontesDosRoteiros(arquivos);
 const fila = [...fontes];
@@ -47,7 +38,7 @@ const conferidas: { fonte: FonteCitada; resposta: Resposta }[] = [];
 await Promise.all(
   Array.from({ length: AO_MESMO_TEMPO }, async () => {
     for (let fonte = fila.shift(); fonte; fonte = fila.shift()) {
-      conferidas.push({ fonte, resposta: await conferir(fonte.url) });
+      conferidas.push({ fonte, resposta: await conferirUrl(fonte.url, pedir, esperar) });
     }
   }),
 );
