@@ -167,6 +167,49 @@ test('texto de exemplo da busca com 4,5:1 (#82)', async ({ page }, info) => {
   expect(razao).toBeGreaterThanOrEqual(4.5);
 });
 
+/** O axe não mede texto sobre a arte da capa: fotografa sem as letras e fica com o ponto de menor contraste. */
+test('nome da série do destaque com 4,5:1 sobre a arte da capa', async ({ page }, info) => {
+  await abrir(page, './', info.project.name);
+  const serie = page.locator('.destaque-serie');
+  const { cor, clip } = await serie.evaluate((e) => {
+    const faixa = document.createRange();
+    faixa.selectNodeContents(e);
+    const { x, y, width, height } = faixa.getBoundingClientRect();
+    return { cor: getComputedStyle(e).color, clip: { x, y, width, height } };
+  });
+  await page.addStyleTag({ content: '*, *::before, *::after { color: transparent !important; transition: none !important; }' });
+  const foto = (await page.screenshot({ clip })).toString('base64');
+  const pior = await page.evaluate(
+    async ([png, letra]) => {
+      const imagem = new Image();
+      imagem.src = `data:image/png;base64,${png}`;
+      await imagem.decode();
+      const tela = document.createElement('canvas');
+      tela.width = imagem.width;
+      tela.height = imagem.height;
+      const ctx = tela.getContext('2d', { willReadFrequently: true })!;
+      const luz = (p: Uint8ClampedArray, i: number) =>
+        [0.2126, 0.7152, 0.0722].reduce((soma, peso, c) => {
+          const v = p[i + c] / 255;
+          return soma + peso * (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
+        }, 0);
+      ctx.fillStyle = letra;
+      ctx.fillRect(0, 0, 1, 1);
+      const texto = luz(ctx.getImageData(0, 0, 1, 1).data, 0);
+      ctx.drawImage(imagem, 0, 0);
+      const pontos = ctx.getImageData(0, 0, tela.width, tela.height).data;
+      let menor = Infinity;
+      for (let i = 0; i < pontos.length; i += 4) {
+        const fundo = luz(pontos, i);
+        menor = Math.min(menor, (Math.max(texto, fundo) + 0.05) / (Math.min(texto, fundo) + 0.05));
+      }
+      return menor;
+    },
+    [foto, cor],
+  );
+  expect(pior).toBeGreaterThanOrEqual(4.5);
+});
+
 test('cabeçalho e destaque inteiros em 360 px (#79)', async ({ page }, info) => {
   test.skip(info.project.name !== 'celular', 'mede a largura de 360 px');
   await page.setViewportSize({ width: 360, height: 800 });

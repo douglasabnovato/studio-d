@@ -219,7 +219,7 @@ a {
 }
 .destaque-serie {
   margin: 0;
-  color: var(--azul-claro);
+  color: color-mix(in srgb, var(--azul-claro) 70%, var(--texto)); /* 4,5:1 também sobre a arte da capa */
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.12em;
