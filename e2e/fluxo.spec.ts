@@ -145,17 +145,19 @@ test('texto de exemplo da busca com 4,5:1 (#82)', async ({ page }, info) => {
     /* As regras dentro de @media, @supports e @layer também contam, mesmo que o @media não valha nesta largura. Só a impressão fica fora. */
     const comInternas = (lista: CSSRuleList): CSSRule[] =>
       [...lista].flatMap((r) => {
-        if (r instanceof CSSMediaRule && r.media.mediaText === 'print') return [];
+        if (r instanceof CSSMediaRule && [...r.media].every((m) => /^(only )?print\b/.test(m))) return [];
         return 'cssRules' in r ? [r, ...comInternas(r.cssRules as CSSRuleList)] : [r];
       });
     const regras = [...document.styleSheets].flatMap((folha) => comInternas(folha.cssRules));
     /* Toda regra que pega o campo conta, sozinha ou num grupo de seletores: uma segunda, mais abaixo, venceria a primeira.
-       Os estados (foco, mouse em cima), negados ou não, saem do seletor, porque o campo está em repouso. */
+       Os estados (foco, mouse em cima) saem do seletor, porque o campo está em repouso; os negados ficam, porque já valem nele. */
     const semEstado = (seletor: string) =>
-      seletor.replace(/::placeholder$|:not\(:(?:focus-visible|focus-within|focus|hover|active)\)|:(?:focus-visible|focus-within|focus|hover|active)(?![\w-])/g, '');
+      seletor.replace(/(:not\((?:[^()]|\([^()]*\))*\))|::placeholder$|:(?:focus-visible|focus-within|focus|hover|active)(?![\w-])/g, (_, negado) => negado ?? '');
+    /* A vírgula dentro de :not(a, b) não separa seletores. */
+    const separados = (grupo: string) => grupo.match(/(?:[^,()]|\((?:[^()]|\([^()]*\))*\))+/g)!.map((s) => s.trim());
     const doCampo = (seletor: string) => seletor.endsWith('::placeholder') && campo.matches(semEstado(seletor) || '*');
     const opacidades = regras
-      .filter((r): r is CSSStyleRule => r instanceof CSSStyleRule && r.selectorText.split(/,\s*/).some(doCampo))
+      .filter((r): r is CSSStyleRule => r instanceof CSSStyleRule && separados(r.selectorText).some(doCampo))
       .map((r) => r.style.opacity)
       .filter(Boolean);
     return { razao: (clara + 0.05) / (escura + 0.05), opacidades };
