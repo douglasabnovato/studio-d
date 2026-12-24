@@ -171,13 +171,19 @@ test('texto de exemplo da busca com 4,5:1 (#82)', async ({ page }, info) => {
 test('nome da série do destaque com 4,5:1 sobre a arte da capa', async ({ page }, info) => {
   await abrir(page, './', info.project.name);
   const serie = page.locator('.destaque-serie');
+  // Meio apagado, o texto daria outra conta
+  await expect.poll(() => serie.evaluate((e) => {
+    let opacidade = 1;
+    for (let pai: Element | null = e; pai; pai = pai.parentElement) opacidade *= Number(getComputedStyle(pai).opacity);
+    return opacidade;
+  })).toBe(1);
   const { cor, clip } = await serie.evaluate((e) => {
     const faixa = document.createRange();
     faixa.selectNodeContents(e);
     const { x, y, width, height } = faixa.getBoundingClientRect();
-    return { cor: getComputedStyle(e).color, clip: { x, y, width, height } };
+    return { cor: getComputedStyle(e).webkitTextFillColor, clip: { x, y, width, height } };
   });
-  await page.addStyleTag({ content: '*, *::before, *::after { color: transparent !important; transition: none !important; }' });
+  await page.addStyleTag({ content: '*, *::before, *::after { color: transparent !important; -webkit-text-fill-color: transparent !important; transition: none !important; }' });
   const foto = (await page.screenshot({ clip })).toString('base64');
   const pior = await page.evaluate(
     async ([png, letra]) => {
