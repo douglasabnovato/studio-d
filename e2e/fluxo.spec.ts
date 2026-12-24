@@ -142,10 +142,17 @@ test('texto de exemplo da busca com 4,5:1 (#82)', async ({ page }, info) => {
     const exemplo = getComputedStyle(campo, '::placeholder');
     const [clara, escura] = [luminancia(exemplo.color), luminancia(getComputedStyle(campo).backgroundColor)].sort((a, b) => b - a);
     /* Só o Firefox clareia o texto de exemplo, e aqui roda o Chromium: por isso o opacity é lido na folha de estilo. */
-    const regras = [...document.styleSheets].flatMap((folha) => [...folha.cssRules]);
+    /* As regras dentro de @media, @supports e @layer também contam, mesmo que o @media não valha nesta largura. Só a impressão fica fora. */
+    const comInternas = (lista: CSSRuleList): CSSRule[] =>
+      [...lista].flatMap((r) => {
+        if (r instanceof CSSMediaRule && r.media.mediaText === 'print') return [];
+        return 'cssRules' in r ? [r, ...comInternas(r.cssRules as CSSRuleList)] : [r];
+      });
+    const regras = [...document.styleSheets].flatMap((folha) => comInternas(folha.cssRules));
     /* Toda regra que pega o campo conta, sozinha ou num grupo de seletores: uma segunda, mais abaixo, venceria a primeira.
-       Os estados (foco, mouse em cima) saem do seletor, porque a regra só vale neles e o campo está em repouso. */
-    const semEstado = (seletor: string) => seletor.replace(/::placeholder$|:(focus-visible|focus-within|focus|hover|active)(?![\w-])/g, '');
+       Os estados (foco, mouse em cima), negados ou não, saem do seletor, porque o campo está em repouso. */
+    const semEstado = (seletor: string) =>
+      seletor.replace(/::placeholder$|:not\(:(?:focus-visible|focus-within|focus|hover|active)\)|:(?:focus-visible|focus-within|focus|hover|active)(?![\w-])/g, '');
     const doCampo = (seletor: string) => seletor.endsWith('::placeholder') && campo.matches(semEstado(seletor) || '*');
     const opacidades = regras
       .filter((r): r is CSSStyleRule => r instanceof CSSStyleRule && r.selectorText.split(/,\s*/).some(doCampo))
