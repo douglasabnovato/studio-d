@@ -5,6 +5,7 @@ import { Markdown } from '../components/Markdown';
 import { PularParaConteudo } from '../components/PularParaConteudo';
 import { Topo } from '../components/Topo';
 import type { Catalogo } from '../lib/catalogo';
+import { contarEvento } from '../lib/medicao';
 import { PALAVRAS_POR_MINUTO, segundosDeTela, velocidadeDoBloco, velocidadeMedia } from '../lib/ritmo';
 import { emSegundos, type Roteiro, type RoteiroResumo } from '../lib/tipos';
 import { useRoteiro, type EstadoDoRoteiro } from '../lib/usar-roteiro';
@@ -383,9 +384,13 @@ export function Gravacao({ catalogo }: { catalogo: Catalogo }) {
     );
   }
   if (gravando && estado.estado === 'pronto') return <Teleprompter roteiro={estado.roteiro} onSair={sair} />;
+  const comecar = () => {
+    contarEvento('abriu-gravacao');
+    setGravando(true);
+  };
   // O checklist sai do resumo; o botão de começar espera o roteiro completo (#56).
   return (
-    <Checklist roteiro={estado.resumo} estado={estado.estado} onComecar={() => setGravando(true)}>
+    <Checklist roteiro={estado.resumo} estado={estado.estado} onComecar={comecar}>
       {estado.estado !== 'pronto' && <CarregarRoteiro estado={estado} />}
     </Checklist>
   );

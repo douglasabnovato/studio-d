@@ -25,6 +25,15 @@ async function semViolacoes(page: Page, escopo?: string) {
   expect(violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(' | ')}`)).toEqual([]);
 }
 
+test('a medição de uso não carrega em localhost (#4)', async ({ page }, info) => {
+  const pedidos: string[] = [];
+  page.on('request', (r) => pedidos.push(r.url()));
+  await abrir(page, './', info.project.name);
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+  await expect(page.locator('script[data-goatcounter]')).toHaveCount(0);
+  expect(pedidos.filter((u) => /goatcounter|gc\.zgo\.at/.test(u))).toEqual([]);
+});
+
 test('do início ao teleprompter, pelo teclado', async ({ page }, info) => {
   test.skip(info.project.name === 'celular', 'fluxo de teclado é de desktop');
   await abrir(page, './', info.project.name);
