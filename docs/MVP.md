@@ -36,6 +36,7 @@
 
 ## Histórico
 
+- 25/12/2026, 21h30: medição de uso pronta e desligada (#4) e cartão de compartilhamento de 1200x630, só na branch de trabalho. Nenhum critério muda.
 - 07/12/2026: contagem sem mudança (10 de 12). Critério 7 com o job `lcp` do run 44525941989 (mediana 1,53 s, build `index-CP68MOOH.js`), no lugar da medição à mão de 16/11. Achado: a `main` de 25/11 (PR #100) não foi publicada, porque o `publicar` do run 45665344935 falhou por erro do GitHub Pages (#70).
 - 07/12/2026, à noite: o autor rodou de novo o `publicar` do run 45665344935; o site serve `index-CoixSws4.js` (`main` de 25/11) e o job `lcp` passou. README com as telas desse build (#71).
 - 09/12/2026: auditoria contra o código e o GitHub, sem mudança na contagem (10 de 12) nem no Finalizado. Critérios 3 e 11 com o [run 47971213580](https://github.com/douglasabnovato/studio-d/actions/runs/47971213580) da sprint (166 testes no `verificar`, 31 no `e2e`); critério 8 sem o "à espera da aprovação" no código: o #57 está na `main` desde 19/11/2026 e a issue espera só o "aprovo" do autor; critério 9 com 0 alertas abertos de novo; critério 10 segue Parcial, o ruleset da `main` ainda sem `required_status_checks` (#3). Os #70 e #71 estão na sprint (PRs #104 e #105) e fecham quando chegarem à `main`.
