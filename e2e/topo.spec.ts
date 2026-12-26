@@ -5,7 +5,7 @@ test('voltando com Shift+Tab, nenhum card fica atrás do topo', async ({ page })
   await page.goto('./');
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
   // A folga do CSS é fixa: se o topo crescer, este teste avisa.
-  expect(await page.locator('.topo').evaluate((el) => el.offsetHeight)).toBeLessThanOrEqual(76);
+  expect(await page.locator('.topo').evaluate((el: HTMLElement) => el.offsetHeight)).toBeLessThanOrEqual(76);
 
   await page.locator('main button:visible, footer a').last().focus();
   const escondidos: string[] = [];

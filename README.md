@@ -14,7 +14,7 @@
 
 ## Telas
 
-Capturas de 26/12/2026, da versão deste README rodando no computador, com os roteiros do próprio projeto. O tema segue o do sistema.
+Capturas da versão final em 26/12/2026, commit `e03d60e`, rodando no computador, com os roteiros do próprio projeto. O tema segue o do sistema.
 
 | Tela | Captura |
 |---|---|
