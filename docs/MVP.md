@@ -36,6 +36,7 @@
 
 ## Histórico
 
+- 26/12/2026: voltando com Shift+Tab, nenhum card fica atrás do topo, com teste em `e2e/topo.spec.ts`, só na branch de trabalho. Nenhum critério muda.
 - 25/12/2026, 21h30: medição de uso pronta e desligada (#4) e cartão de compartilhamento de 1200x630, só na branch de trabalho. Nenhum critério muda.
 - 07/12/2026: contagem sem mudança (10 de 12). Critério 7 com o job `lcp` do run 44525941989 (mediana 1,53 s, build `index-CP68MOOH.js`), no lugar da medição à mão de 16/11. Achado: a `main` de 25/11 (PR #100) não foi publicada, porque o `publicar` do run 45665344935 falhou por erro do GitHub Pages (#70).
 - 07/12/2026, à noite: o autor rodou de novo o `publicar` do run 45665344935; o site serve `index-CoixSws4.js` (`main` de 25/11) e o job `lcp` passou. README com as telas desse build (#71).

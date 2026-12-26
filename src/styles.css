@@ -129,6 +129,12 @@ a {
   border-radius: 50%;
 }
 
+/* O que recebe o foco para abaixo do topo (68 px), com folga para o card, que cresce ao receber o foco */
+main :is(a, button, input, select, textarea, summary, [tabindex], [id]),
+footer a {
+  scroll-margin-top: 88px;
+}
+
 /* Topo */
 .topo {
   position: sticky;
