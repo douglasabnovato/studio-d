@@ -13,11 +13,11 @@ situacao: rascunho
 resumo: "Depois de levar 39 repositórios a MVP, escrevi o caminho para um projeto novo: seis fases: cinco terminam com uma pergunta de sim ou não, e a última é contínua. Mostro de onde elas vieram e em que portão o próprio Studio D parou."
 fontes:
   - titulo: "Engenharia: processo por repositório (seção Projeto novo: seis fases)"
-    url: https://github.com/douglasabnovato/engenharia/blob/developer/sprint-2026-11-12/ia/processo-repositorio.md
+    url: https://github.com/douglasabnovato/engenharia/blob/main/ia/processo-repositorio.md
   - titulo: "Engenharia: aprendizados (segurança e issues)"
-    url: https://github.com/douglasabnovato/engenharia/blob/developer/sprint-2026-11-12/ia/aprendizados.md
+    url: https://github.com/douglasabnovato/engenharia/blob/main/ia/aprendizados.md
   - titulo: "Engenharia: decisão de 10/11/2026 (critério 5 e a conta de medição)"
-    url: https://github.com/douglasabnovato/engenharia/blob/developer/sprint-2026-11-12/decisoes/2026-11-10-ciclo-faixa-90.md
+    url: https://github.com/douglasabnovato/engenharia/blob/main/decisoes/2026-11-10-ciclo-faixa-90.md
   - titulo: "Studio D: docs/MVP.md (criado em 11/11/2026)"
     url: https://github.com/douglasabnovato/studio-d/blob/main/docs/MVP.md
   - titulo: "Studio D: docs/PLANO-DE-ACAO.md (hipótese e hospedagem)"
@@ -25,7 +25,7 @@ fontes:
   - titulo: "Studio D: .github/workflows/ci.yml (publicar depois de verificar e e2e)"
     url: https://github.com/douglasabnovato/studio-d/blob/main/.github/workflows/ci.yml
   - titulo: "Studio D: ADR-005, a Fase 1 sem as cinco pessoas"
-    url: https://github.com/douglasabnovato/studio-d/blob/developer/sprint-2026-11-19/docs/adr/005-fase-1-sem-entrevistas.md
+    url: https://github.com/douglasabnovato/studio-d/blob/main/docs/adr/005-fase-1-sem-entrevistas.md
   - titulo: "Studio D issue #4: conta de medição"
     url: https://github.com/douglasabnovato/studio-d/issues/4
   - titulo: "Cooper (1990): Stage-gate systems, Business Horizons"
@@ -117,7 +117,7 @@ As linhas das fases 3, 4 e 5 da tabela. Depois, a página das métricas no site 
 - O Studio D, este site de roteiros, é o primeiro projeto que nasceu depois das fases. Vamos passar por elas, com honestidade.
 - Fase 0: passou. O problema está numa frase no README, e a hipótese tem meta: 4 vídeos publicados em 30 dias depois do primeiro.
 - Fase 1: não fiz. O público sou eu, que gravo os vídeos. Não houve 5 pessoas para ouvir. A resposta do portão é não, e eu registrei numa decisão escrita, a ADR 5, que segui como risco aceito.
-- Fase 2: meio portão. O `MVP.md` foi criado em 11/11, no mesmo dia do primeiro commit e no mesmo PR do primeiro código. Ligar o Pages e a variável `PAGES_ATIVO` foi um passo único, feito uma vez. Depois disso, um commit na `main` vai ao ar sozinho, mas só depois de os jobs `verificar` e `e2e` passarem. Só que a medição de visitas ainda não existe: depende da conta, que é a issue 4.
+- Fase 2: meio portão. O `MVP.md` foi criado em 11/11, no mesmo dia do primeiro commit e no mesmo PR do primeiro código. Ligar o Pages e a variável `PAGES_ATIVO` foi um passo único, feito uma vez. Depois disso, um commit na `main` vai ao ar sozinho, mas só depois de os jobs `verificar` e `e2e` passarem. Só que o site ainda não conta visitas: a conta existe desde 25/12, e falta ligar a contagem, que é a issue 4.
 - Pela regra, o portão da fase 2 ainda é "não". E isso me diz exatamente o que fazer antes de cobrar a fase 4: sem medição, não vou saber se a meta foi atingida.
 - Fase 5: o Dependabot já roda toda semana.
 
@@ -142,7 +142,7 @@ O README e o `docs/MVP.md` do Studio D, na linha "Criado em 11/11/2026". Depois,
 ### Descrição
 Seis fases para um projeto novo, cada uma com um portão de sim ou não: enquadrar, descobrir, esqueleto no ar, construir, validar e operar. Mostro os quatro erros do meu portfólio que geraram essas fases, as referências de cada uma (Stage-Gate, Lean UX, descoberta contínua, esqueleto ambulante e DORA) e o portão em que o meu projeto mais novo parou.
 
-Base do processo: https://github.com/douglasabnovato/engenharia/blob/developer/sprint-2026-11-12/ia/processo-repositorio.md (troque pelo link da `main` depois do merge da sprint)
+Base do processo: https://github.com/douglasabnovato/engenharia/blob/main/ia/processo-repositorio.md
 
 ### Capítulos
 0:00 Gancho

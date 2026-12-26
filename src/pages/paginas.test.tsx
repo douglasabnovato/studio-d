@@ -196,6 +196,9 @@ describe('Carregar o roteiro sob demanda (#56)', () => {
 
 describe('Gravação', () => {
   it('só libera o começo com o checklist completo', async () => {
+    // O evento da medição (#4) sai uma vez, ao começar o teleprompter, e não ao abrir o checklist.
+    const count = vi.fn();
+    window.goatcounter = { count };
     const user = userEvent.setup();
     abrir(`/v/${primeiro.slug}/gravar`);
     const comecar = screen.getByRole('button', { name: /Começar a gravação/ });
@@ -204,8 +207,11 @@ describe('Gravação', () => {
     expect(caixas).toHaveLength(ITENS_CHECKLIST.length);
     for (const c of caixas) await user.click(c);
     await vi.waitFor(() => expect(comecar).toBeEnabled());
+    expect(count).not.toHaveBeenCalled();
     await user.click(comecar);
     expect(screen.getByRole('region', { name: /Modo gravação/ })).toBeInTheDocument();
+    expect(count).toHaveBeenCalledExactlyOnceWith({ path: 'abriu-gravacao', title: 'abriu-gravacao', event: true });
+    delete window.goatcounter;
   });
 
   it('teclado: espaço pausa, setas mudam o ritmo e Esc sai', async () => {

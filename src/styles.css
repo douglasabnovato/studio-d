@@ -129,6 +129,12 @@ a {
   border-radius: 50%;
 }
 
+/* O que recebe o foco para abaixo do topo (68 px), com folga para o card, que cresce ao receber o foco */
+main :is(a, button, input, select, textarea, summary, [tabindex], [id]),
+footer a {
+  scroll-margin-top: 88px;
+}
+
 /* Topo */
 .topo {
   position: sticky;
@@ -179,14 +185,20 @@ a {
   color: var(--texto);
   font: inherit;
 }
+/* Sem isto, vale o cinza do navegador: 3,78:1 no tema escuro (#82). O opacity é do Firefox, que clareia o texto de exemplo. */
+.busca::placeholder {
+  color: var(--texto-suave);
+  opacity: 1;
+}
 
 /* Destaque */
 .destaque {
   position: relative;
-  min-height: min(68vh, 560px);
+  /* Baixo o bastante para a primeira fileira de episódios aparecer sem rolar a 1280 × 800 */
+  min-height: min(41vh, 440px);
   display: grid;
   align-items: end;
-  padding: 0 var(--gutter) 48px;
+  padding: 0 var(--gutter) 24px;
   overflow: hidden;
 }
 .destaque-capa {
@@ -210,11 +222,11 @@ a {
 .destaque-conteudo {
   position: relative;
   z-index: 2;
-  max-width: 640px;
+  max-width: 720px;
 }
 .destaque-serie {
   margin: 0;
-  color: var(--azul-claro);
+  color: color-mix(in srgb, var(--azul-claro) 70%, var(--texto)); /* 4,5:1 também sobre a arte da capa */
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.12em;
@@ -222,11 +234,11 @@ a {
 }
 .destaque h1 {
   margin: 8px 0 12px;
-  font-size: clamp(1.8rem, 4.5vw, 3.2rem);
+  font-size: clamp(1.8rem, 3.2vw, 2.8rem);
   line-height: 1.1;
 }
 .destaque-resumo {
-  margin: 0 0 20px;
+  margin: 0 0 16px;
   font-size: 1.05rem;
   color: var(--texto);
 }
@@ -234,6 +246,17 @@ a {
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
+}
+
+/* Fora do celular, a arte fica à direita na altura do destaque: o D aparece inteiro e some aos poucos para a esquerda. */
+@media (min-width: 600px) {
+  .destaque-capa svg {
+    display: block;
+    width: auto;
+    margin-left: auto;
+    aspect-ratio: 16 / 9;
+    mask-image: linear-gradient(to right, transparent, #000 45%);
+  }
 }
 
 /* Celular: o nome fica em uma linha, a busca ocupa o espaço que sobra e a arte do destaque aparece inteira no alto (#79). */
@@ -578,6 +601,10 @@ a {
   text-transform: uppercase;
   letter-spacing: 0.1em;
   color: var(--texto-suave);
+}
+/* O termo buscado aparece no título: uma palavra comprida quebra, em vez de alargar a página no celular. */
+h1.pagina {
+  overflow-wrap: anywhere;
 }
 .bloco ul {
   margin: 0;

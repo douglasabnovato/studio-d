@@ -26,7 +26,7 @@ describe.each(arquivos.map((a) => [a.slice(raiz.length + 1).replace(/\\/g, '/'),
   });
 });
 
-// As telas do README (#71): imagens do site publicado em docs/imagens, cada uma com alt e até 200 KB.
+// As telas do README (#71): imagens em docs/imagens, cada uma com alt e até 200 KB.
 describe('imagens do README', () => {
   const readme = readFileSync(join(raiz, 'README.md'), 'utf-8').replace(/```[\s\S]*?```/g, '');
   const imagens = [
@@ -42,6 +42,7 @@ describe('imagens do README', () => {
       'docs/imagens/gravacao-1366-escuro.jpg',
       'docs/imagens/roteiro-412-claro.jpg',
       'docs/imagens/vitrine-1366-escuro.jpg',
+      'docs/imagens/vitrine-375-escuro.jpg',
     ]);
   });
 
@@ -52,9 +53,9 @@ describe('imagens do README', () => {
     expect(alt.trim().length).toBeGreaterThan(20);
   });
 
-  it('dizem a data e o build da captura', () => {
+  it('dizem a data e a versão da captura', () => {
     const secao = readme.slice(readme.indexOf('## Telas'), readme.indexOf('## Para quem é'));
-    // A data e o build juntos: a seção cita outras datas (a da main), que não contam.
-    expect(secao).toMatch(/^Capturas d.* em \d{2}\/\d{2}\/\d{4}, build `index-[\w-]+\.js`/m);
+    // Juntas: a data solta não diz de que versão é a tela. Do site publicado, o build; do computador, o commit.
+    expect(secao).toMatch(/^Capturas d.* em \d{2}\/\d{2}\/\d{4}, (build `index-[\w-]+\.js`|commit `[0-9a-f]{7,}`)/m);
   });
 });

@@ -115,20 +115,20 @@ export function registrarRota(rota) {
 
 ### Fala
 - Três coisas faltam, e nenhuma delas é código.
-- Primeiro, a conta do GoatCounter com o código `douglasabnovato` ainda não foi criada. O passo a passo está na issue 58.
-- Segundo, a medição está na sprint de 12/11 e ainda não foi para a `main`. O PR 91 espera a minha revisão. O site publicado roda a versão antiga, sem o script.
+- Primeiro, a conta do GoatCounter: a conta existe desde 25/12, e falta conferir as visitas no painel. O passo a passo está na issue 58.
+- Segundo, o tempo. A medição entrou na `main` em 16/11, pelo PR 91, mas até 25/12 não havia conta para receber as visitas.
 - Terceiro, o teste com 5 pessoas, a primeira meta, também não foi feito. É a issue 59.
 - E tem um detalhe de honestidade. No mesmo `MVP.md`, o critério 5 já fala do GoatCounter, mas a seção 5 ainda diz "Ferramenta: nenhuma foi adotada", e a tabela fala em "depois de escolher a ferramenta". O documento se contradiz, e isso entra na melhoria.
 
 ### Tela
-A issue 58, no comentário com o passo a passo. Depois, o PR 91 aberto. Por fim, as duas linhas do `MVP.md` lado a lado: a do critério 5 e a da seção 5.
+A issue 58, no comentário com o passo a passo. Depois, o PR 91 mesclado. Por fim, as duas linhas do `MVP.md` lado a lado: a do critério 5 e a da seção 5.
 
 ## Melhoria: a hipótese com o "saberemos quando" · 8:15–10:30
 
 ### Fala
 - A melhoria é no texto, e não no código.
 - A seção 5 ganha a hipótese no formato completo, com o "saberemos quando".
-- A linha da ferramenta passa a dizer a verdade: GoatCounter escolhido em 10/11, código pronto na sprint, sem dado até a conta e o merge.
+- A linha da ferramenta passa a dizer a verdade: GoatCounter escolhido em 10/11, código na `main` desde 16/11, conta criada em 25/12, e nenhum número lido no painel ainda.
 - E a leitura fica escrita antes do primeiro dado. O GoatCounter conta uma visita por caminho, por navegador e IP, numa janela de 8 horas. Como todo filme manda o mesmo evento, `abriu-filme`, as visitas desse evento são as sessões que abriram ao menos um filme. Para o denominador, uso as visitas da Home.
 - Essa conta tem limites, e eles ficam escritos junto. Quem chega direto pelo link de um filme entra no numerador e não passa pela Home, então a razão sai inflada e pode até passar de 100%. E duas pessoas com o mesmo navegador atrás do mesmo IP viram uma sessão só.
 - A issue 58 dividia pelas visitas em geral. Trocar pela Home é uma decisão, e ela fica registrada na issue 97.
@@ -148,8 +148,8 @@ abrirem um filme, depois de 100 sessões.
 Limite: quem entra direto pela ficha de um filme conta no numerador e não passa pela Home;
 a razão sai inflada. Mesmo navegador e mesmo IP contam como uma sessão.
 
-**Ferramenta:** GoatCounter, decidido em 10/11/2026 (D5). Código na sprint de 12/11;
-sem dado até criar a conta e mesclar a sprint na `main`.
+**Ferramenta:** GoatCounter, decidido em 10/11/2026 (D5). Código na `main` desde 16/11;
+a conta existe desde 25/12, e falta ler o primeiro número no painel.
 ```
 
 ## Desafio · 10:30–11:30

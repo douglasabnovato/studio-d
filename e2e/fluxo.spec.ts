@@ -25,6 +25,15 @@ async function semViolacoes(page: Page, escopo?: string) {
   expect(violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(' | ')}`)).toEqual([]);
 }
 
+test('a medição de uso não carrega em localhost (#4)', async ({ page }, info) => {
+  const pedidos: string[] = [];
+  page.on('request', (r) => pedidos.push(r.url()));
+  await abrir(page, './', info.project.name);
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+  await expect(page.locator('script[data-goatcounter]')).toHaveCount(0);
+  expect(pedidos.filter((u) => /goatcounter|gc\.zgo\.at/.test(u))).toEqual([]);
+});
+
 test('do início ao teleprompter, pelo teclado', async ({ page }, info) => {
   test.skip(info.project.name === 'celular', 'fluxo de teclado é de desktop');
   await abrir(page, './', info.project.name);
@@ -126,6 +135,94 @@ test('o texto do roteiro só é baixado ao abrir o roteiro (#56)', async ({ page
   await expect(page.getByRole('heading', { name: /^Roteiro em \d+ blocos$/ })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Fontes' })).toBeVisible();
   expect(pedidos.filter(doRoteiro).length).toBeGreaterThan(0);
+});
+
+/** O axe não mede o texto de exemplo: o contraste sai das cores que o navegador calculou (#82). */
+test('texto de exemplo da busca com 4,5:1 (#82)', async ({ page }, info) => {
+  await abrir(page, './', info.project.name);
+  const busca = page.getByRole('searchbox', { name: 'Buscar roteiros' });
+  await expect(busca).toHaveAttribute('placeholder', 'Buscar');
+  const { razao, opacidades } = await busca.evaluate((campo) => {
+    const rgb = (cor: string) => cor.match(/[\d.]+/g)!.map(Number);
+    const luminancia = (cor: string) => {
+      const [r, g, b] = rgb(cor).map((c) => (c / 255 <= 0.03928 ? c / 255 / 12.92 : ((c / 255 + 0.055) / 1.055) ** 2.4));
+      return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+    };
+    const exemplo = getComputedStyle(campo, '::placeholder');
+    const [clara, escura] = [luminancia(exemplo.color), luminancia(getComputedStyle(campo).backgroundColor)].sort((a, b) => b - a);
+    /* Só o Firefox clareia o texto de exemplo, e aqui roda o Chromium: por isso o opacity é lido na folha de estilo. */
+    /* As regras dentro de @media, @supports e @layer também contam, mesmo que o @media não valha nesta largura. Só a impressão fica fora. */
+    const comInternas = (lista: CSSRuleList): CSSRule[] =>
+      [...lista].flatMap((r) => {
+        if (r instanceof CSSMediaRule && [...r.media].every((m) => /^(only )?print\b/.test(m))) return [];
+        return 'cssRules' in r ? [r, ...comInternas(r.cssRules as CSSRuleList)] : [r];
+      });
+    const regras = [...document.styleSheets].flatMap((folha) => comInternas(folha.cssRules));
+    /* Toda regra que pega o campo conta, sozinha ou num grupo de seletores: uma segunda, mais abaixo, venceria a primeira.
+       Os estados (foco, mouse em cima) saem do seletor, porque o campo está em repouso; os negados ficam, porque já valem nele. */
+    const semEstado = (seletor: string) =>
+      seletor.replace(/(:not\((?:[^()]|\([^()]*\))*\))|::placeholder$|:(?:focus-visible|focus-within|focus|hover|active)(?![\w-])/g, (_, negado) => negado ?? '');
+    /* A vírgula dentro de :not(a, b) não separa seletores. */
+    const separados = (grupo: string) => grupo.match(/(?:[^,()]|\((?:[^()]|\([^()]*\))*\))+/g)!.map((s) => s.trim());
+    const doCampo = (seletor: string) => seletor.endsWith('::placeholder') && campo.matches(semEstado(seletor) || '*');
+    const opacidades = regras
+      .filter((r): r is CSSStyleRule => r instanceof CSSStyleRule && separados(r.selectorText).some(doCampo))
+      .map((r) => r.style.opacity)
+      .filter(Boolean);
+    return { razao: (clara + 0.05) / (escura + 0.05), opacidades };
+  });
+  expect(opacidades, 'opacity das regras do texto de exemplo').not.toEqual([]);
+  expect([...new Set(opacidades)]).toEqual(['1']);
+  expect(razao).toBeGreaterThanOrEqual(4.5);
+});
+
+/** O axe não mede texto sobre a arte da capa: fotografa sem as letras e fica com o ponto de menor contraste. */
+test('nome da série do destaque com 4,5:1 sobre a arte da capa', async ({ page }, info) => {
+  await abrir(page, './', info.project.name);
+  const serie = page.locator('.destaque-serie');
+  // Meio apagado, o texto daria outra conta
+  await expect.poll(() => serie.evaluate((e) => {
+    let opacidade = 1;
+    for (let pai: Element | null = e; pai; pai = pai.parentElement) opacidade *= Number(getComputedStyle(pai).opacity);
+    return opacidade;
+  })).toBe(1);
+  const { cor, clip } = await serie.evaluate((e) => {
+    const faixa = document.createRange();
+    faixa.selectNodeContents(e);
+    const { x, y, width, height } = faixa.getBoundingClientRect();
+    return { cor: getComputedStyle(e).webkitTextFillColor, clip: { x, y, width, height } };
+  });
+  await page.addStyleTag({ content: '*, *::before, *::after { color: transparent !important; -webkit-text-fill-color: transparent !important; transition: none !important; }' });
+  const foto = (await page.screenshot({ clip })).toString('base64');
+  const pior = await page.evaluate(
+    async ([png, letra]) => {
+      const imagem = new Image();
+      imagem.src = `data:image/png;base64,${png}`;
+      await imagem.decode();
+      const tela = document.createElement('canvas');
+      tela.width = imagem.width;
+      tela.height = imagem.height;
+      const ctx = tela.getContext('2d', { willReadFrequently: true })!;
+      const luz = (p: Uint8ClampedArray, i: number) =>
+        [0.2126, 0.7152, 0.0722].reduce((soma, peso, c) => {
+          const v = p[i + c] / 255;
+          return soma + peso * (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
+        }, 0);
+      ctx.fillStyle = letra;
+      ctx.fillRect(0, 0, 1, 1);
+      const texto = luz(ctx.getImageData(0, 0, 1, 1).data, 0);
+      ctx.drawImage(imagem, 0, 0);
+      const pontos = ctx.getImageData(0, 0, tela.width, tela.height).data;
+      let menor = Infinity;
+      for (let i = 0; i < pontos.length; i += 4) {
+        const fundo = luz(pontos, i);
+        menor = Math.min(menor, (Math.max(texto, fundo) + 0.05) / (Math.min(texto, fundo) + 0.05));
+      }
+      return menor;
+    },
+    [foto, cor],
+  );
+  expect(pior).toBeGreaterThanOrEqual(4.5);
 });
 
 test('cabeçalho e destaque inteiros em 360 px (#79)', async ({ page }, info) => {
@@ -288,4 +385,21 @@ test('teleprompter: o 1º bloco dura o tempo da fala estimada, a ±10% (#83)', a
   const medido = (Date.now() - t0) / 1000;
   expect(medido).toBeGreaterThan(esperado * 0.9);
   expect(medido).toBeLessThan(esperado * 1.1);
+});
+
+test('a 1280 × 800, a primeira fileira de episódios aparece inteira sem rolar', async ({ page }, info) => {
+  test.skip(info.project.name === 'celular', 'a medida é de computador');
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await abrir(page, './', info.project.name);
+  await expect(page.getByRole('heading', { level: 2, name: 'Para gravar' })).toBeInViewport({ ratio: 1 });
+  await expect(page.locator('.card').first()).toBeInViewport({ ratio: 1 });
+  await expect(page.getByRole('link', { name: /Gravar/ }).first()).toBeInViewport({ ratio: 1 });
+});
+
+test('a busca por uma palavra comprida não alarga a página a 320 px', async ({ page }, info) => {
+  await page.setViewportSize({ width: 320, height: 700 });
+  await abrir(page, './', info.project.name);
+  await page.getByRole('searchbox').or(page.locator('input.busca')).first().fill('palavramuitocompridaquenaoexisteemlugarnenhum');
+  await expect(page.getByRole('heading', { level: 1, name: /Resultados para/ })).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
 });

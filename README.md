@@ -4,7 +4,7 @@
 
 > **Site:** <https://douglasabnovato.github.io/studio-d/> · publicado pelo GitHub Actions a cada merge na `main`.
 
-![Vitrine do Studio D no computador, tema escuro: o episódio em destaque "Movies: de 3,3 s para 2,4 s no celular", com os botões Gravar e Ver roteiro, e o começo da fileira "Para gravar"](docs/imagens/vitrine-1366-escuro.jpg)
+![Vitrine do Studio D no computador, tema escuro: o episódio em destaque "Movies: de 3,3 s para 2,4 s no celular", com os botões Gravar e Ver roteiro, e a fileira "Para gravar" com os cartões dos episódios](docs/imagens/vitrine-1366-escuro.jpg)
 
 ## Experimente em 30 segundos
 
@@ -14,13 +14,14 @@
 
 ## Telas
 
-Capturas do [site publicado](https://douglasabnovato.github.io/studio-d/) em 07/12/2026, build `index-CoixSws4.js` (a `main` de 25/11/2026, `725f81e`). O tema segue o do sistema.
+Capturas da versão final em 26/12/2026, commit `e03d60e`, rodando no computador, com os roteiros do próprio projeto. O tema segue o do sistema.
 
 | Tela | Captura |
 |---|---|
 | **Vitrine**, computador (1366 px), tema escuro | A imagem do topo deste README. |
+| **Vitrine**, celular (375 px), tema escuro | <img src="docs/imagens/vitrine-375-escuro.jpg" width="280" alt="Vitrine no celular, tema escuro: a busca, o episódio em destaque com os botões Gravar e Ver roteiro, a meta do MVP e o começo da fileira Para gravar"> |
 | **Roteiro aberto**, celular (412 px), tema claro | <img src="docs/imagens/roteiro-412-claro.jpg" width="320" alt="Roteiro aberto no celular, tema claro: título, situação Rascunho, tempo de fala, objetivo, público e o botão Gravar"> |
-| **Modo gravação**, computador (1366 px), tema escuro | <img src="docs/imagens/gravacao-1366-escuro.jpg" alt="Modo gravação rolando no computador, tema escuro: cena 1 de 10, 0:08 de 15:00 com a barra do bloco, o texto em letra grande e o botão Pausar"> |
+| **Modo gravação**, computador (1366 px), tema escuro | <img src="docs/imagens/gravacao-1366-escuro.jpg" alt="Modo gravação rolando no computador, tema escuro: cena 1 de 10, 0:05 de 15:00 com a barra do bloco, o texto em letra grande e o botão Pausar"> |
 
 ## Para quem é
 
@@ -72,7 +73,7 @@ Não há episódio planejado sem roteiro: em [`roteiros/series.yml`](roteiros/se
 
 ## Rodar no seu computador
 
-Requer Node 22.18 ou mais novo (o `site:conferir` roda TypeScript direto no Node, e o `@axe-core/playwright` pede 22.12+).
+Requer Node 22.18 ou mais novo (o `site:conferir` e o `fontes:conferir` rodam TypeScript direto no Node, e o `@axe-core/playwright` pede 22.12+).
 
 ```bash
 npm ci
@@ -83,6 +84,7 @@ npm run preview    # serve o build em http://localhost:4173/studio-d/
 npx playwright install chromium
 npm run test:e2e   # Playwright com axe: temas claro e escuro, desktop e celular
 npm run site:conferir  # confere que o site publicado é o Studio D (#43)
+npm run fontes:conferir  # confere se as fontes dos roteiros ainda abrem (#58)
 ```
 
 ## Escrever um roteiro
@@ -106,27 +108,9 @@ e2e/                   testes no navegador com Playwright e axe
 docs/                  produto, arquitetura, ADRs, processo e critérios
 ```
 
-## Estado e próximos passos
+## Estado
 
-**Critérios do MVP:** 10 de 12, finalizado (conferido em 09/12/2026). Os 2 que faltam (5 e 10) dependem de configuração do autor. Os alertas do Dependabot estão ligados e mostram 0 abertos em 09/12/2026. LCP móvel no site publicado, medido pelo job `lcp` do CI no [run 44525941989](https://github.com/douglasabnovato/studio-d/actions/runs/44525941989) (19/11/2026, build `index-CP68MOOH.js`): mediana 1,53 s.
-
-**O site está com a `main` de 25/11/2026** (PR [#100](https://github.com/douglasabnovato/studio-d/pull/100), `725f81e`). O passo `publicar` do [run 45665344935](https://github.com/douglasabnovato/studio-d/actions/runs/45665344935) tinha falhado por um erro passageiro do GitHub Pages; o autor o rodou de novo em 07/12/2026, e `publicar` e `lcp` passaram. Desde então o site pede `index-CoixSws4.js`, e o monitor `Site no ar` voltou a passar ([run 47960777635](https://github.com/douglasabnovato/studio-d/actions/runs/47960777635)). Detalhes em [`docs/MVP.md`](docs/MVP.md).
-
-**O que foi feito**
-- Sprint de 26/11/2026, na `main` pelo PR [#100](https://github.com/douglasabnovato/studio-d/pull/100) (25/11/2026), no site desde 07/12/2026: tempo de fala estimado por bloco ([#85](https://github.com/douglasabnovato/studio-d/issues/85)), contagem de 3 s e progresso do bloco no modo gravação ([#84](https://github.com/douglasabnovato/studio-d/issues/84)), cada bloco rolando no ritmo da própria fala ([#83](https://github.com/douglasabnovato/studio-d/issues/83)), meta do MVP medida pelas datas dos roteiros ([#80](https://github.com/douglasabnovato/studio-d/issues/80)), topo e páginas inteiros em 360 px ([#79](https://github.com/douglasabnovato/studio-d/issues/79)) e telas no README ([#77](https://github.com/douglasabnovato/studio-d/issues/77)).
-- Ciclo de 18/11/2026, na `main` pelo PR [#69](https://github.com/douglasabnovato/studio-d/pull/69) (19/11/2026): conferência do build publicado ([#55](https://github.com/douglasabnovato/studio-d/issues/55)), roteiro carregado sob demanda, com o pacote inicial menor ([#56](https://github.com/douglasabnovato/studio-d/issues/56)), LCP medido a cada deploy pelo job `lcp` ([#59](https://github.com/douglasabnovato/studio-d/issues/59)) e a primeira visita no tema do sistema ([#57](https://github.com/douglasabnovato/studio-d/issues/57), PR [#68](https://github.com/douglasabnovato/studio-d/pull/68)).
-- Site no ar desde 11/11/2026: vitrine, roteiro, modo gravação e abertura (épico [#15](https://github.com/douglasabnovato/studio-d/issues/15), PR [#13](https://github.com/douglasabnovato/studio-d/pull/13)).
-- Roteiros lidos no build, com o JS caindo 33% (PR [#28](https://github.com/douglasabnovato/studio-d/pull/28)).
-- Mais 12 roteiros, conferidos contra as fontes, nas 5 séries (PRs [#38](https://github.com/douglasabnovato/studio-d/pull/38) a [#42](https://github.com/douglasabnovato/studio-d/pull/42) e [#44](https://github.com/douglasabnovato/studio-d/pull/44) a [#51](https://github.com/douglasabnovato/studio-d/pull/51), na `main` pelo PR [#27](https://github.com/douglasabnovato/studio-d/pull/27)).
-- Ciclo de 16/11/2026: conferência semanal do site publicado ([#43](https://github.com/douglasabnovato/studio-d/issues/43)), teste do botão de copiar, LCP medido de novo e o passo a passo da publicação em [`docs/DEPLOY.md`](docs/DEPLOY.md).
-
-**O que queremos fazer**
-- Com o autor: proteger a `main` ([#3](https://github.com/douglasabnovato/studio-d/issues/3)), medição de uso ([#4](https://github.com/douglasabnovato/studio-d/issues/4)), revisar os rascunhos ([#10](https://github.com/douglasabnovato/studio-d/issues/10) e [#54](https://github.com/douglasabnovato/studio-d/issues/54)).
-- Com o autor: o tema do sistema ([#57](https://github.com/douglasabnovato/studio-d/issues/57)) já está na `main` desde 19/11/2026 e espera só o registro da aprovação na issue.
-- No código (`proximo-passo`): conferir toda semana as fontes dos roteiros ([#58](https://github.com/douglasabnovato/studio-d/issues/58)).
-- Já na sprint de 10/12/2026, fecham quando chegarem à `main`: o estado no MVP.md e no README ([#70](https://github.com/douglasabnovato/studio-d/issues/70), PR [#104](https://github.com/douglasabnovato/studio-d/pull/104)) e as telas do site publicado no README ([#71](https://github.com/douglasabnovato/studio-d/issues/71), PR [#105](https://github.com/douglasabnovato/studio-d/pull/105)).
-
-**Onde está a documentação:** o índice em [`docs/README.md`](docs/README.md), o estado em [`docs/MVP.md`](docs/MVP.md), o plano em [`docs/PLANO-DE-ACAO.md`](docs/PLANO-DE-ACAO.md) e a publicação em [`docs/DEPLOY.md`](docs/DEPLOY.md).
+Critérios, testes e medições: [docs/MVP.md](docs/MVP.md). O que falta: [issues abertas](https://github.com/douglasabnovato/studio-d/issues). Ciclos anteriores: [docs/HISTORICO.md](docs/HISTORICO.md).
 
 ## Documentação
 
