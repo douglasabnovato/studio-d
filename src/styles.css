@@ -596,6 +596,10 @@ a {
   letter-spacing: 0.1em;
   color: var(--texto-suave);
 }
+/* O termo buscado aparece no título: uma palavra comprida quebra, em vez de alargar a página no celular. */
+h1.pagina {
+  overflow-wrap: anywhere;
+}
 .bloco ul {
   margin: 0;
   padding-left: 20px;

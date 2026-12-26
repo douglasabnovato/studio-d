@@ -395,3 +395,11 @@ test('a 1280 × 800, a primeira fileira de episódios aparece inteira sem rolar'
   await expect(page.locator('.card').first()).toBeInViewport({ ratio: 1 });
   await expect(page.getByRole('link', { name: /Gravar/ }).first()).toBeInViewport({ ratio: 1 });
 });
+
+test('a busca por uma palavra comprida não alarga a página a 320 px', async ({ page }, info) => {
+  await page.setViewportSize({ width: 320, height: 700 });
+  await abrir(page, './', info.project.name);
+  await page.getByRole('searchbox').or(page.locator('input.busca')).first().fill('palavramuitocompridaquenaoexisteemlugarnenhum');
+  await expect(page.getByRole('heading', { level: 1, name: /Resultados para/ })).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+});
