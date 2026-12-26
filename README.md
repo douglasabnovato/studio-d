@@ -4,7 +4,7 @@
 
 > **Site:** <https://douglasabnovato.github.io/studio-d/> · publicado pelo GitHub Actions a cada merge na `main`.
 
-![Vitrine do Studio D no computador, tema escuro: o episódio em destaque "Movies: de 3,3 s para 2,4 s no celular", com os botões Gravar e Ver roteiro, e o começo da fileira "Para gravar"](docs/imagens/vitrine-1366-escuro.jpg)
+![Vitrine do Studio D no computador, tema escuro: o episódio em destaque "Movies: de 3,3 s para 2,4 s no celular", com os botões Gravar e Ver roteiro, e a fileira "Para gravar" com os cartões dos episódios](docs/imagens/vitrine-1366-escuro.jpg)
 
 ## Experimente em 30 segundos
 
@@ -14,13 +14,14 @@
 
 ## Telas
 
-Capturas do [site publicado](https://douglasabnovato.github.io/studio-d/) em 07/12/2026, build `index-CoixSws4.js` (a `main` de 25/11/2026, `725f81e`). O tema segue o do sistema.
+Capturas de 26/12/2026, da versão deste README rodando no computador, com os roteiros do próprio projeto. O tema segue o do sistema.
 
 | Tela | Captura |
 |---|---|
 | **Vitrine**, computador (1366 px), tema escuro | A imagem do topo deste README. |
+| **Vitrine**, celular (375 px), tema escuro | <img src="docs/imagens/vitrine-375-escuro.jpg" width="280" alt="Vitrine no celular, tema escuro: a busca, o episódio em destaque com os botões Gravar e Ver roteiro, a meta do MVP e o começo da fileira Para gravar"> |
 | **Roteiro aberto**, celular (412 px), tema claro | <img src="docs/imagens/roteiro-412-claro.jpg" width="320" alt="Roteiro aberto no celular, tema claro: título, situação Rascunho, tempo de fala, objetivo, público e o botão Gravar"> |
-| **Modo gravação**, computador (1366 px), tema escuro | <img src="docs/imagens/gravacao-1366-escuro.jpg" alt="Modo gravação rolando no computador, tema escuro: cena 1 de 10, 0:08 de 15:00 com a barra do bloco, o texto em letra grande e o botão Pausar"> |
+| **Modo gravação**, computador (1366 px), tema escuro | <img src="docs/imagens/gravacao-1366-escuro.jpg" alt="Modo gravação rolando no computador, tema escuro: cena 1 de 10, 0:05 de 15:00 com a barra do bloco, o texto em letra grande e o botão Pausar"> |
 
 ## Para quem é
 
