@@ -13,17 +13,17 @@ situacao: rascunho
 resumo: "Agentes de IA trabalharam 39 repositórios do meu portfólio. O que segurou a qualidade não foi o código que eles escreveram, e sim três peças em volta: o brief, o revisor que não viu o código e as permissões que dizem não."
 fontes:
   - titulo: "Engenharia: como trabalhamos com IA (papéis, briefs, revisor e permissões)"
-    url: https://github.com/douglasabnovato/engenharia/blob/developer/sprint-2026-11-12/ia/como-trabalhamos.md
+    url: https://github.com/douglasabnovato/engenharia/blob/main/ia/como-trabalhamos.md
   - titulo: "Engenharia: processo por repositório"
-    url: https://github.com/douglasabnovato/engenharia/blob/developer/sprint-2026-11-12/ia/processo-repositorio.md
+    url: https://github.com/douglasabnovato/engenharia/blob/main/ia/processo-repositorio.md
   - titulo: "Engenharia: aprendizados (Git e permissões do agente)"
-    url: https://github.com/douglasabnovato/engenharia/blob/developer/sprint-2026-11-12/ia/aprendizados.md
+    url: https://github.com/douglasabnovato/engenharia/blob/main/ia/aprendizados.md
   - titulo: "Engenharia: modelo de brief do ciclo curto"
-    url: https://github.com/douglasabnovato/engenharia/blob/developer/sprint-2026-11-12/ia/briefs/ciclo-curto.md
+    url: https://github.com/douglasabnovato/engenharia/blob/main/ia/briefs/ciclo-curto.md
   - titulo: "Engenharia: decisão de 09/11/2026 (ciclo, merges e desvio registrado)"
-    url: https://github.com/douglasabnovato/engenharia/blob/developer/sprint-2026-11-12/decisoes/2026-11-09-ciclo.md
+    url: https://github.com/douglasabnovato/engenharia/blob/main/decisoes/2026-11-09-ciclo.md
   - titulo: "Engenharia: decisão de 10/11/2026 (39 repositórios, 340 de 419 critérios)"
-    url: https://github.com/douglasabnovato/engenharia/blob/developer/sprint-2026-11-12/decisoes/2026-11-10-ciclo-faixa-90.md
+    url: https://github.com/douglasabnovato/engenharia/blob/main/decisoes/2026-11-10-ciclo-faixa-90.md
   - titulo: "Engenharia issue #9: revisão independente de fatos para documentos e roteiros"
     url: https://github.com/douglasabnovato/engenharia/issues/9
   - titulo: "Engenharia: seção Revisor de fatos do como-trabalhamos.md (PR #72, 24/11/2026)"
@@ -33,7 +33,7 @@ fontes:
   - titulo: "Studio D PR #44: roteiro 7, com a revisão de fatos"
     url: https://github.com/douglasabnovato/studio-d/pull/44
   - titulo: "Studio D: docs/como-escrever-um-roteiro.md (passo 8)"
-    url: https://github.com/douglasabnovato/studio-d/blob/developer/sprint-2026-11-19/docs/como-escrever-um-roteiro.md
+    url: https://github.com/douglasabnovato/studio-d/blob/main/docs/como-escrever-um-roteiro.md
   - titulo: "Claude Code Docs: subagentes"
     url: https://code.claude.com/docs/en/sub-agents
   - titulo: "Claude Code Docs: permissões"

@@ -13,11 +13,11 @@ situacao: rascunho
 resumo: Um link do README respondia 200 e servia o projeto de outra pessoa. Mostro o critério 12 da régua e três conferências que levam um minuto.
 fontes:
   - titulo: "Engenharia: régua dos 12 critérios (critério 12)"
-    url: https://github.com/douglasabnovato/engenharia/blob/developer/sprint-2026-11-12/arquitetura/padroes.md
+    url: https://github.com/douglasabnovato/engenharia/blob/main/arquitetura/padroes.md
   - titulo: "Engenharia: aprendizados (análise e honestidade dos documentos)"
-    url: https://github.com/douglasabnovato/engenharia/blob/developer/sprint-2026-11-12/ia/aprendizados.md
+    url: https://github.com/douglasabnovato/engenharia/blob/main/ia/aprendizados.md
   - titulo: "Proffy: docs/AVALIACAO.md (correção de 06/11/2026)"
-    url: https://github.com/douglasabnovato/proffy/blob/developer/sprint-2026-11-12/docs/AVALIACAO.md
+    url: https://github.com/douglasabnovato/proffy/blob/master/docs/AVALIACAO.md
   - titulo: "Proffy PR #25: ciclo de 03/11, que tira do README o link de outro projeto"
     url: https://github.com/douglasabnovato/proffy/pull/25
   - titulo: "AirCnC PR #69: retira do README os endereços fora do ar"
@@ -32,6 +32,8 @@ fontes:
     url: https://github.com/douglasabnovato/studio-d/blob/main/docs/MVP.md
   - titulo: "Studio D issue #43: conferir toda semana que o site responde"
     url: https://github.com/douglasabnovato/studio-d/issues/43
+  - titulo: "Studio D: .github/workflows/site-no-ar.yml"
+    url: https://github.com/douglasabnovato/studio-d/blob/main/.github/workflows/site-no-ar.yml
   - titulo: "curl: manual (opção -w)"
     url: https://curl.se/docs/manpage.html
   - titulo: "npm: npm run (lista os scripts)"
@@ -67,8 +69,8 @@ A linha do critério 12 no `padroes.md` do repositório engenharia.
 - No AirCnC, em 31/10, os dois endereços do README estavam fora do ar. Testei duas vezes, com dois minutos de intervalo.
 - A correção foi tirar os links e apontar para a seção "Como executar". O deploy continuou possível: o `render.yaml` ficou no repositório.
 - Depois, em 09/11, o projeto voltou ao ar no Render, com um endereço novo para a API. Só então o link voltou ao README.
-- Conferi de novo em 15/11: os dois respondem 200. No dia da gravação, rodo o `curl` outra vez.
-- E aqui, ao preparar este vídeo, achei uma mentira nova: o mesmo README diz no topo que o projeto está fora do ar, e mais abaixo traz os links no ar. Abri a issue 109. A correção está no PR 110, já na sprint, e chega à `master` quando eu mesclar a sprint. Documentação honesta é conferência contínua, não de uma vez só.
+- Em 26/12, os dois responderam. A API pode demorar na primeira chamada, porque no plano gratuito ela dorme. No dia da gravação, rodo o `curl` outra vez.
+- E aqui, ao preparar este vídeo, achei uma mentira nova: o mesmo README dizia no topo que o projeto estava fora do ar, e mais abaixo trazia os links no ar. Abri a issue 109, o PR 110 corrigiu, e a correção chegou à `master` em 15/11. Documentação honesta é conferência contínua, não de uma vez só.
 
 ### Tela
 O PR 69 do AirCnC. Depois, o terminal com o `curl` nos dois endereços de hoje.
@@ -122,19 +124,19 @@ npm run   # lista os scripts que existem de verdade
 ### Fala
 - No Studio D, um teste confere que todo link relativo do README e da pasta `docs` aponta para um arquivo que existe. Link quebrado dentro do repositório para o CI.
 - E o link do site está no README com o comando e a data do 200 registrados no `MVP.md`.
-- O que falta é o link de fora: hoje eu confiro à mão. A issue 43 propõe um job agendado, uma vez por semana, que faz o `curl` e procura a marca do projeto.
+- E o link de fora também é conferido, desde novembro, pela issue 43: um job agendado roda toda segunda, confere que o site responde 200, com o título e a descrição do repositório, e que ele serve o mesmo pacote que a `main` gera.
 - Duas pegadinhas do agendamento: ele só roda na branch padrão, e o GitHub desliga o agendamento de um repositório público depois de 60 dias sem atividade.
 - Se o site cair ou trocar de dono, o job fica vermelho na aba Actions. Sem depender de eu lembrar.
 
 ### Tela
-`src/lib/links.test.ts` do Studio D. Depois, a issue 43 e a página do evento `schedule` na documentação do GitHub Actions.
+`src/lib/links.test.ts` do Studio D. Depois, o `site-no-ar.yml`, a última execução dele na aba Actions e a página do evento `schedule` na documentação do GitHub Actions.
 
 ### Comandos
 ```yaml
-# esboço para a issue 43: .github/workflows/link-publicado.yml
+# versão mínima, para copiar; a do Studio D está em .github/workflows/site-no-ar.yml
 on:
   schedule:
-    - cron: "0 9 * * 1"   # toda segunda, 9h UTC
+    - cron: "0 12 * * 1"  # toda segunda, 9h de Brasília (12h UTC)
 jobs:
   link:
     runs-on: ubuntu-latest

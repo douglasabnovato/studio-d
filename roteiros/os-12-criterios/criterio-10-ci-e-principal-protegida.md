@@ -13,13 +13,11 @@ situacao: rascunho
 resumo: O CI rodava em todo PR, mas um push direto na principal publicava sem passar por ele. Mostro o ruleset que fecha essa porta e a armadilha da API que dizia "não protegida".
 fontes:
   - titulo: "Engenharia: régua dos 12 critérios (critério 10)"
-    url: https://github.com/douglasabnovato/engenharia/blob/developer/sprint-2026-11-12/arquitetura/padroes.md
+    url: https://github.com/douglasabnovato/engenharia/blob/main/arquitetura/padroes.md
   - titulo: "Engenharia: fluxo Git e o ruleset principal-protegida"
-    url: https://github.com/douglasabnovato/engenharia/blob/developer/sprint-2026-11-12/processo/fluxo-git.md
-  - titulo: "AirCnC: docs/MVP.md na master (critério 10 Parcial, 09/11)"
+    url: https://github.com/douglasabnovato/engenharia/blob/main/processo/fluxo-git.md
+  - titulo: "AirCnC: docs/MVP.md na master (critério 10 Atende; a tabela de 06/11 guarda o Parcial)"
     url: https://github.com/douglasabnovato/aircnc/blob/master/docs/MVP.md
-  - titulo: "AirCnC: docs/MVP.md na sprint (critério 10 Atende)"
-    url: https://github.com/douglasabnovato/aircnc/blob/developer/sprint-2026-11-12/docs/MVP.md
   - titulo: "AirCnC PR #105: critério 10 com a master protegida"
     url: https://github.com/douglasabnovato/aircnc/pull/105
   - titulo: "AirCnC: .github/workflows/ci.yml (jobs backend, frontend, mobile e e2e)"
@@ -62,13 +60,13 @@ A linha do critério 10 no `padroes.md` do repositório engenharia.
 ## O antes · 2:00–3:30
 
 ### Fala
-- No AirCnC, em 09/11, o `MVP.md` dizia: o CI roda em PR e push, mas a `master` não tem proteção. Critério 10: Parcial.
+- No AirCnC, em 06/11, o `MVP.md` dizia: o CI roda em PR e push, mas a `master` não tem proteção. Critério 10: Parcial.
 - O CI tinha quatro jobs: `backend`, `frontend`, `mobile` e `e2e`. Todos rodavam. Nenhum era obrigatório.
 - Um PR com o CI vermelho podia ser mesclado. E um push direto nem abria PR.
 - Criar a proteção não foi tarefa do agente que escrevia o código. Configuração do repositório é decisão do dono. O agente escreveu o passo a passo numa issue, a 89, com o rótulo `depende-do-responsavel`.
 
 ### Tela
-O histórico do `docs/MVP.md` do AirCnC, na tabela de 09/11 com o critério 10 "Parcial". Depois, os quatro jobs no `ci.yml`.
+O histórico do `docs/MVP.md` do AirCnC, na "Tabela de 06/11/2026", com o critério 10 "Parcial". Depois, os quatro jobs no `ci.yml`.
 
 ## O ruleset · 3:30–6:30
 
@@ -80,7 +78,7 @@ O histórico do `docs/MVP.md` do AirCnC, na tabela de 09/11 com o critério 10 "
 - Três: tudo entra por PR. Com zero aprovações exigidas, porque num repositório de uma pessoa só ela mesma mescla.
 - Quatro: o merge só libera com os checks verdes. Os nomes são os dos jobs do workflow: `backend`, `frontend`, `mobile` e `e2e`.
 - O nome do check precisa bater com o nome do job. Se não bater, o check nunca chega e o PR fica esperando para sempre.
-- Ele foi criado em 09/11, à noite. No mesmo dia, à noite, o PR 105 marcou o critério 10 como Atende, na branch da sprint. A `master` ainda mostra "Parcial" até a sprint entrar nela, pelo PR 106, que está verde e espera a minha revisão.
+- Ele foi criado em 09/11, à noite. No mesmo dia, à noite, o PR 105 marcou o critério 10 como Atende, na branch da sprint. Em 15/11, eu mesclei a sprint na `master`, pelo PR 106, e a principal passou a mostrar "Atende".
 
 ### Tela
 O JSON do ruleset no `fluxo-git.md` do repositório engenharia, destacando as quatro regras. Depois, a tela de Settings → Rules → Rulesets do GitHub, **sem mostrar o id do ruleset, a lista de exceções (bypass) nem outras configurações da conta**. Na gravação, nunca rodar `gh api .../rulesets` sem `--jq`: a saída traz ids e links.
@@ -108,7 +106,7 @@ O JSON do ruleset no `fluxo-git.md` do repositório engenharia, destacando as qu
 ### Fala
 - Para conferir a proteção, o caminho mais conhecido é o endpoint de branch protection.
 - Só que ele é da proteção antiga. Para uma branch protegida só por ruleset, ele responde 404, "Branch not protected".
-- Foi exatamente esse 404 que o `MVP.md` do AirCnC registrou em 09/11. Hoje, com o ruleset ativo, o mesmo endpoint ainda responde 404.
+- Foi exatamente esse 404 que o `MVP.md` do AirCnC registrou em 06/11. Hoje, com o ruleset ativo, o mesmo endpoint ainda responde 404.
 - O endpoint certo para rulesets é o de regras da branch. Ele mostra as regras que valem de fato: exclusão, force push, PR e checks.
 - Lição: confira com a ferramenta que enxerga a regra que você usa.
 
@@ -126,18 +124,21 @@ gh api repos/douglasabnovato/aircnc/rules/branches/master --jq '[.[].type]'
 ## O meu próprio buraco · 8:30–10:00
 
 ### Fala
-- Para ser honesto: o Studio D, este site de roteiros, ainda não tem o ruleset.
-- O CI dele roda em todo PR, e eu mesclo na `main` só com o CI verde. Mas isso é disciplina, não regra.
-- No `MVP.md` dele, o critério 10 está como Parcial: falta o ruleset da `main`. A issue 3 tem o passo a passo.
-- A diferença para o AirCnC: aqui a publicação no GitHub Pages espera os jobs `verificar` e `e2e`. Um push direto entra na `main`, mas só vai para o ar se o CI passar. E a publicação só roda a partir de push na `main`.
+- Para ser honesto: o Studio D, este site de roteiros, tem o ruleset desde 16/11, mas com três das quatro regras.
+- Ninguém apaga a `main`, ninguém faz force push e tudo entra por PR. Falta a quarta: os checks obrigatórios.
+- Ou seja: o CI roda em todo PR, mas um PR com o CI vermelho ainda pode ser mesclado. Eu só mesclo com ele verde, e isso é disciplina, não regra.
+- No `MVP.md` dele, o critério 10 está como Parcial por causa disso. A issue 3 tem o passo a passo.
+- A diferença para o AirCnC: aqui a publicação no GitHub Pages espera os jobs `verificar` e `e2e`. Um PR vermelho até entra na `main`, mas só vai para o ar se o CI passar. E a publicação só roda a partir de push na `main`.
 - Prefiro mostrar o buraco a esconder. A régua serve exatamente para isso.
 
 ### Tela
-A issue 3 do Studio D. Depois, o comando de regras da branch `main` do Studio D, que hoje volta vazio.
+A issue 3 do Studio D. Depois, os dois comandos: quatro regras no AirCnC e três no Studio D.
 
 ### Comandos
 ```bash
-gh api repos/douglasabnovato/studio-d/rules/branches/main --jq 'length'   # 0: nenhuma regra
+# conferido em 26/12/2026; rodar de novo no dia da gravação
+gh api repos/douglasabnovato/aircnc/rules/branches/master --jq '[.[].type]'      # 4 regras
+gh api repos/douglasabnovato/studio-d/rules/branches/main --jq '[.[].type]'      # 3: falta required_status_checks
 ```
 
 ## Desafio · 10:00–11:15
@@ -159,7 +160,7 @@ gh api repos/douglasabnovato/studio-d/rules/branches/main --jq 'length'   # 0: n
 ### Descrição
 CI rodando em todo PR não impede que um push direto chegue à branch principal. Mostro o critério 10 da minha régua, o ruleset que exige PR e checks verdes, e a armadilha da API de branch protection, que responde 404 para uma branch protegida por ruleset.
 
-Base do processo: https://github.com/douglasabnovato/engenharia/tree/developer/sprint-2026-11-12
+Base do processo: https://github.com/douglasabnovato/engenharia
 
 ### Capítulos
 0:00 Gancho
