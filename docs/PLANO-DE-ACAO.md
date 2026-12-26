@@ -74,5 +74,5 @@
 | `docs/DEPLOY.md` com o passo a passo | critério 12 | Agente, este ciclo |
 | Analisar os PRs #52 (maior) e #53 (patch) | — | Agente comenta; o autor mescla |
 | Proteger a `main` e ligar os alertas | #3 | Autor |
-| Decidir se a medição é ligada (a conta responde desde 25/12) | #4 | Autor |
+| Decidir se a medição é ligada (a conta existe desde 25/12) | #4 | Autor |
 | Revisar os rascunhos de roteiro | issue nova | Autor |

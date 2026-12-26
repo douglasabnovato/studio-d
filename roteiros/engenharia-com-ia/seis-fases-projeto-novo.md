@@ -117,7 +117,7 @@ As linhas das fases 3, 4 e 5 da tabela. Depois, a página das métricas no site 
 - O Studio D, este site de roteiros, é o primeiro projeto que nasceu depois das fases. Vamos passar por elas, com honestidade.
 - Fase 0: passou. O problema está numa frase no README, e a hipótese tem meta: 4 vídeos publicados em 30 dias depois do primeiro.
 - Fase 1: não fiz. O público sou eu, que gravo os vídeos. Não houve 5 pessoas para ouvir. A resposta do portão é não, e eu registrei numa decisão escrita, a ADR 5, que segui como risco aceito.
-- Fase 2: meio portão. O `MVP.md` foi criado em 11/11, no mesmo dia do primeiro commit e no mesmo PR do primeiro código. Ligar o Pages e a variável `PAGES_ATIVO` foi um passo único, feito uma vez. Depois disso, um commit na `main` vai ao ar sozinho, mas só depois de os jobs `verificar` e `e2e` passarem. Só que o site ainda não conta visitas: a conta de medição existe desde 25/12, e falta ligar a contagem, que é a issue 4.
+- Fase 2: meio portão. O `MVP.md` foi criado em 11/11, no mesmo dia do primeiro commit e no mesmo PR do primeiro código. Ligar o Pages e a variável `PAGES_ATIVO` foi um passo único, feito uma vez. Depois disso, um commit na `main` vai ao ar sozinho, mas só depois de os jobs `verificar` e `e2e` passarem. Só que o site ainda não conta visitas: a conta existe desde 25/12, e falta ligar a contagem, que é a issue 4.
 - Pela regra, o portão da fase 2 ainda é "não". E isso me diz exatamente o que fazer antes de cobrar a fase 4: sem medição, não vou saber se a meta foi atingida.
 - Fase 5: o Dependabot já roda toda semana.
 
