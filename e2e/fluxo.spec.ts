@@ -386,3 +386,12 @@ test('teleprompter: o 1º bloco dura o tempo da fala estimada, a ±10% (#83)', a
   expect(medido).toBeGreaterThan(esperado * 0.9);
   expect(medido).toBeLessThan(esperado * 1.1);
 });
+
+test('a 1280 × 800, a primeira fileira de episódios aparece inteira sem rolar', async ({ page }, info) => {
+  test.skip(info.project.name === 'celular', 'a medida é de computador');
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await abrir(page, './', info.project.name);
+  await expect(page.getByRole('heading', { level: 2, name: 'Para gravar' })).toBeInViewport({ ratio: 1 });
+  await expect(page.locator('.card').first()).toBeInViewport({ ratio: 1 });
+  await expect(page.getByRole('link', { name: /Gravar/ }).first()).toBeInViewport({ ratio: 1 });
+});
