@@ -93,12 +93,12 @@ O bloco "▶ INÍCIO / ■ FIM" do `ia/como-trabalhamos.md`.
 - Depois de lint, testes e build verdes, o agente chama outro subagente. Esse revisor recebe só o diff e a seção do plano. Nada da conversa.
 - O pedido é estreito: bug, regressão, teste que não testa. Estilo não entra.
 - O motivo está numa frase do processo: um revisor que conhece a intenção tende a confirmá-la. Por isso ele recebe o diff, não a conclusão.
-- Um exemplo do próprio Studio D. No roteiro do AirCnC, eu tinha escrito que o código antigo estava num certo commit. O revisor, conferindo contra o repositório, achou duas coisas: o commit certo era outro, e o diff do que eu tinha citado mostrava a credencial antiga do banco. O vídeo teria posto uma senha na tela.
+- Um exemplo do próprio Studio D. No roteiro do AirCnC, eu tinha escrito que o código antigo estava num certo commit. O revisor, conferindo contra o repositório, achou duas coisas: o commit certo era outro, e a página que eu tinha citado não devia aparecer na gravação. O vídeo teria mostrado o que não podia.
 - No roteiro do critério 12, eu ia ensinar a conferir um site comparando o título da página. O revisor apontou que o site de outra pessoa tinha o mesmo título do meu Proffy. A conferência que eu ia ensinar não pegaria o caso que eu ia contar.
 - Nos roteiros 3 a 7, de 5 a 6 achados por roteiro, todos tratados antes do merge. Cada PR lista os achados.
 
 ### Tela
-A seção "Revisor independente" do `ia/como-trabalhamos.md`. Depois, a seção "Revisão independente de fatos" dos PRs 39 e 44 do Studio D. **Não abrir nem clicar nos commits `6c6d1c2` e `60e11d3` do AirCnC**, cujos hashes aparecem no PR 39: um deles mostra a credencial.
+A seção "Revisor independente" do `ia/como-trabalhamos.md`. Depois, a seção "Revisão independente de fatos" dos PRs 39 e 44 do Studio D. Mostrar só essas seções, sem clicar nos links delas.
 
 ## Permissões que dizem não · 9:15–11:45
 

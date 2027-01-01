@@ -37,7 +37,7 @@ fontes:
 ## Gancho · 0:00–0:40
 
 ### Fala
-- Todos os meus repositórios têm CI. Testes, lint e build rodam em cada PR.
+- Quase todos os meus repositórios têm CI. Testes, lint e build rodam em cada PR.
 - Mesmo assim, no AirCnC, até 09/11 de 2026, qualquer push direto na branch principal entrava sem passar por nada disso. E o Render, que publica a cada commit na principal sem esperar o CI, colocava no ar.
 - CI que roda não é CI que bloqueia.
 - Neste vídeo: o critério 10 da minha régua, o ruleset que fecha essa porta e uma armadilha da API que dizia "não protegida" para uma branch protegida.

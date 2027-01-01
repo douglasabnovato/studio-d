@@ -48,7 +48,7 @@ fontes:
 - Quase todo projeto meu começou pelo código. A métrica, a hospedagem e os dados pessoais ficavam para o fim.
 - Quando levei 39 repositórios a MVP, foi exatamente no fim que tudo travou.
 - Então escrevi o caminho ao contrário para o próximo projeto: seis fases. As cinco primeiras terminam com uma pergunta de sim ou não. A última é contínua.
-- Neste vídeo: as seis fases, de onde cada uma veio, e o portão em que o meu projeto mais novo parou.
+- Neste vídeo: as seis fases, de onde cada uma veio, e o portão em que o Studio D parou.
 
 ### Tela
 A tabela "Projeto novo: seis fases" no `ia/processo-repositorio.md` do repositório engenharia.
@@ -140,7 +140,7 @@ O README e o `docs/MVP.md` do Studio D, na linha "Criado em 11/11/2026". Depois,
 ## Para o YouTube
 
 ### Descrição
-Seis fases para um projeto novo, cada uma com um portão de sim ou não: enquadrar, descobrir, esqueleto no ar, construir, validar e operar. Mostro os quatro erros do meu portfólio que geraram essas fases, as referências de cada uma (Stage-Gate, Lean UX, descoberta contínua, esqueleto ambulante e DORA) e o portão em que o meu projeto mais novo parou.
+Seis fases para um projeto novo, cada uma com um portão de sim ou não: enquadrar, descobrir, esqueleto no ar, construir, validar e operar. Mostro os quatro erros do meu portfólio que geraram essas fases, as referências de cada uma (Stage-Gate, Lean UX, descoberta contínua, esqueleto ambulante e DORA) e o portão em que o Studio D parou.
 
 Base do processo: https://github.com/douglasabnovato/engenharia/blob/main/ia/processo-repositorio.md
 

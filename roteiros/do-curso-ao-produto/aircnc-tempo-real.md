@@ -66,15 +66,15 @@ README do AirCnC na seção "Projeto". Depois, as três pastas do repositório: 
 ## Como era no curso · 2:00–4:00
 
 ### Fala
-- Este é o servidor do curso, no commit `6c6d1c2`, o último antes da versão nova.
+- Este é o servidor do curso, como estava antes da versão nova.
 - Na conexão, o servidor lia o `user_id` da URL do socket e guardava num objeto: este id está neste socket.
 - Para avisar a empresa, a rota procurava o socket pelo id do dono do spot e emitia o evento.
 - O problema: o `user_id` vinha do navegador. Pela leitura do código, quem abrisse a conexão com o id de outra empresa passava a ocupar o lugar dela no objeto e a receber os pedidos dela. Com as respostas para o dev acontecia o mesmo.
-- A análise de segurança do projeto registrou dois achados parecidos: o `user_id` no cabeçalho deixava agir como qualquer um, e a senha do banco estava escrita no código.
-- Um aviso importante: na tela, a linha da conexão com o banco aparece borrada. Uma senha que foi para o Git continua no histórico, mesmo depois de apagada. O certo é apagar o usuário no Atlas, e isso está no `DEPLOY.md`.
+- A análise de segurança do projeto registrou dois achados parecidos: o `user_id` no cabeçalho deixava agir como qualquer um, e a configuração do banco ficava no código, em vez de numa variável do servidor.
+- Uma regra que vale para qualquer projeto: um segredo que vai para o Git continua no histórico, mesmo depois de apagado do arquivo. O certo é trocar o segredo.
 
 ### Tela
-Um recorte preparado do `server.js` do commit `6c6d1c2`, só com o trecho do `connectedUsers` e do `socket.handshake.query`, sem a linha do `mongoose.connect`. **Não abrir no GitHub a página do commit `60e11d3` nem o arquivo antigo**: o diff mostra a credencial em vermelho. Depois, a tabela de achados do `docs/ANALISE.md`.
+Um recorte preparado do `server.js` antigo, só com o trecho do `connectedUsers` e do `socket.handshake.query`. Mostrar só o recorte, sem abrir o GitHub na gravação. Depois, a tabela de achados do `docs/ANALISE.md`.
 
 ## A versão nova: token no handshake · 4:00–7:00
 
