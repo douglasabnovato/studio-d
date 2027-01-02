@@ -44,7 +44,7 @@ fontes:
 
 ### Fala
 - Entre outubro e novembro de 2026, agentes de IA trabalharam nos 39 repositórios do meu portfólio, em lotes de 2 a 5 agentes em paralelo.
-- Em 10/11, o dia começou com 340 de 419 critérios da régua atendidos e terminou com 368. E nada disso entra na branch principal sem eu revisar: os PRs para a principal ficam abertos esperando por mim.
+- Em 10/11, o dia começou com 340 de 419 critérios da régua atendidos e terminou com 368. Naquele ciclo, nada entrou na principal sem a minha ordem: os PRs para a principal ficavam abertos esperando por mim.
 - O que segurou a qualidade não foi o código que os agentes escreveram. Foram três peças em volta: o brief, o revisor que não viu o código e as permissões que dizem não.
 - Neste vídeo, uma de cada vez, com o que deu errado.
 
